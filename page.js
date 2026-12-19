@@ -16,7 +16,9 @@ const formatters = {
   area: value => number.format(value) + " sq ft",
   hours: value => number.format(value) + " hr",
   ounces: value => number.format(value) + " fl oz",
-  miles: value => number.format(value) + " mi"
+  miles: value => number.format(value) + " mi",
+  date: value => new Date(value).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" }),
+  weeks: value => number.format(value) + " wk"
 };
 
 const forms = [...document.querySelectorAll("form[data-calc]")];

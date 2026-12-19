@@ -139,9 +139,24 @@
     });
   }
 
+  function seedStart({ frost, weeksBefore, transplantWeeks, maturity }) {
+    if (typeof frost !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(frost)) {
+      throw new RangeError("Enter your average last spring frost date.");
+    }
+    const day = 86400000;
+    const frostMs = Date.UTC(+frost.slice(0, 4), +frost.slice(5, 7) - 1, +frost.slice(8, 10));
+    const indoor = nonnegative(weeksBefore, "Weeks before frost");
+    if (!Number.isFinite(transplantWeeks)) throw new RangeError("Transplant weeks — Enter a value.");
+    const start = frostMs - indoor * 7 * day;
+    const transplant = frostMs + transplantWeeks * 7 * day;
+    if (transplant < start) throw new RangeError("Transplant date is before the indoor start date.");
+    const harvest = transplant + nonnegative(maturity, "Days to maturity") * day;
+    return finiteResults({ start, transplant, harvest, indoorWeeks: (transplant - start) / (7 * day) });
+  }
+
   const calculators = {
     markupComparison, convertPricingRate, salt, cleaning, cohost,
-    trucking, evaluateLoad, dilution, seller
+    trucking, evaluateLoad, dilution, seller, seedStart
   };
 
   if (typeof module === "object" && module.exports) module.exports = calculators;

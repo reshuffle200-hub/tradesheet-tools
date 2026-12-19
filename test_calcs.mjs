@@ -57,6 +57,19 @@ const cases = {
     assert.ok(achieved.margin >= sellerExample.target);
     assert.ok(calc.seller({ ...sellerExample, price: result.targetPrice - 0.01 }).margin < sellerExample.target);
   },
+  "Seed starting worked example"() {
+    const r = calc.seedStart({ frost: "2027-04-15", weeksBefore: 6, transplantWeeks: 2, maturity: 75 });
+    assert.equal(new Date(r.start).toISOString().slice(0, 10), "2027-03-04");
+    assert.equal(new Date(r.transplant).toISOString().slice(0, 10), "2027-04-29");
+    assert.equal(new Date(r.harvest).toISOString().slice(0, 10), "2027-07-13");
+    assert.equal(r.indoorWeeks, 8);
+    const l = calc.seedStart({ frost: "2027-04-15", weeksBefore: 7, transplantWeeks: -3, maturity: 45 });
+    assert.equal(new Date(l.start).toISOString().slice(0, 10), "2027-02-25");
+    assert.equal(new Date(l.transplant).toISOString().slice(0, 10), "2027-03-25");
+    assert.throws(() => calc.seedStart({ frost: "", weeksBefore: 6, transplantWeeks: 2, maturity: 75 }), RangeError);
+    assert.throws(() => calc.seedStart({ frost: "2027-04-15", weeksBefore: 1, transplantWeeks: -3, maturity: 45 }), RangeError);
+    assert.throws(() => calc.seedStart({ frost: "2027-04-15", weeksBefore: 6, transplantWeeks: null, maturity: 75 }), RangeError);
+  },
   "Zero, blank, and out-of-range inputs"() {
     const salt = { area: 0, rate: 15, bagWeight: 50, bagPrice: null };
     assert.deepEqual(calc.salt(salt), { squareFeet: 0, pounds: 0, bags: 0, cost: null });

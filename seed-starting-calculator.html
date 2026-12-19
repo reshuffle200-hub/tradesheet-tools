@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When to Start Seeds Indoors Calculator (Frost Date) | Tradesheet Studio</title>
+  <meta name="description" content="Enter your last spring frost date to get the date to start seeds indoors, the transplant date and the first harvest date. Typical timings for tomatoes, peppers, lettuce and more.">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html">← All calculators</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Garden planning</p>
+      <h1>When to Start Seeds Indoors Calculator</h1>
+      <p>Count back from your last spring frost to find the indoor seed-starting date, then forward to the transplant and first harvest dates.</p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate with your own dates. The worked example below uses the starting values.</p></noscript>
+      <form class="calculator" data-calc="seedStart" aria-labelledby="seed-title">
+        <div class="inputs">
+          <h2 id="seed-title">Your frost date and crop timing</h2>
+          <div class="fields">
+            <div class="field"><label for="frost">Average last spring frost date</label><input type="date" id="frost" name="frost" value="2027-04-15" required></div>
+            <div class="field"><label for="weeksBefore">Start indoors (weeks before frost)</label><input type="number" id="weeksBefore" name="weeksBefore" min="0" step="1" value="6" required></div>
+            <div class="field"><label for="transplantWeeks">Transplant (weeks after frost, negative = before)</label><input type="number" id="transplantWeeks" name="transplantWeeks" step="1" value="2" required></div>
+            <div class="field"><label for="maturity">Days to maturity from transplant</label><input type="number" id="maturity" name="maturity" min="0" step="1" value="75" required></div>
+          </div>
+          <p class="field-note">Starting values are a typical tomato. Use the table below or your seed packet for other crops.</p>
+        </div>
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <h2>Results</h2>
+          <dl>
+            <div class="primary"><dt>Start seeds indoors</dt><dd data-result="start" data-format="date">Mar 4, 2027</dd></div>
+            <div class="primary"><dt>Transplant outdoors</dt><dd data-result="transplant" data-format="date">Apr 29, 2027</dd></div>
+            <div><dt>First harvest (about)</dt><dd data-result="harvest" data-format="date">Jul 13, 2027</dd></div>
+            <div><dt>Time indoors</dt><dd data-result="indoorWeeks" data-format="weeks">8 wk</dd></div>
+          </dl>
+          <p class="message" data-message></p>
+        </div>
+      </form>
+      <div class="guide">
+        <section aria-labelledby="method-title">
+          <h2 id="method-title">How it works</h2>
+          <p>Start date = last frost − (weeks before × 7 days). Transplant date = last frost + (transplant weeks × 7 days). First harvest = transplant date + days to maturity.</p>
+          <p><strong>Worked example.</strong> With a last frost of April 15, 2027, tomatoes started 6 weeks before go in on March 4, move outside 2 weeks after frost on April 29, and give a first harvest around July 13 (75 days).</p>
+          <h2>Typical timings</h2>
+          <p>Weeks before frost to start indoors / transplant weeks relative to frost: tomato 6 / +2; pepper and eggplant 8 / +2; basil 6 / +2; cucumber and squash 3 / +2; broccoli and cauliflower 6 / −2; cabbage and kale 8 / −3; lettuce 7 / −3; onion from seed 10 / −4. Typical values only; check your seed packet.</p>
+        </section>
+        <section aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>Where do I find my last frost date?</dt><dd>Your local cooperative extension service publishes average frost dates. It is an average, so watch the forecast before transplanting tender crops.</dd>
+            <dt>What does a negative transplant number mean?</dt><dd>Cool-season crops such as lettuce, kale and broccoli go out before the last frost. Enter −3 for three weeks before.</dd>
+            <dt>Is days to maturity from seeding or transplanting?</dt><dd>For transplanted crops, seed packets usually count from transplant. For direct-sown crops, they count from sowing.</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="template" aria-labelledby="template-title">
+        <h2 id="template-title">Plan the whole garden at once</h2>
+        <p>The planner does this for every crop, builds a week-by-week seed calendar, checks bed space and includes printable journal pages.</p>
+        <ul>
+          <li><a href="https://payhip.com/b/Wyuab">Seed Starting &amp; Frost Date Garden Planner</a></li>
+        </ul>
+      </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>
