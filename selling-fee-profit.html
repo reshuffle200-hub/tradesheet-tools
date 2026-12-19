@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Seller Profit Calculator | Tradesheet Studio</title>
+  <meta name="description" content="Calculate profit and margin after item cost, shipping, percentage fees, and a fixed fee. Find the selling price needed for a target margin.">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html">← All calculators</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Marketplace pricing</p>
+      <h1>Online Seller Profit Calculator</h1>
+      <p>See what a sale leaves after fees, then price the item for the margin you want.</p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate with your own numbers. The worked example below uses the starting values.</p></noscript>
+      <form class="calculator" data-calc="seller" aria-labelledby="seller-title">
+        <div class="inputs">
+          <h2 id="seller-title">Enter the sale and its costs</h2>
+          <div class="fields">
+            <div class="field"><label for="price">Sale price ($)</label><input type="number" id="price" name="price" min="0" step="any" value="50" required></div>
+            <div class="field"><label for="item">Item cost ($)</label><input type="number" id="item" name="item" min="0" step="any" value="20" required></div>
+            <div class="field"><label for="shipping">Seller-paid shipping ($)</label><input type="number" id="shipping" name="shipping" min="0" step="any" value="5" required></div>
+            <div class="field"><label for="feeRate">Percentage fee (%)</label><input type="number" id="feeRate" name="feeRate" min="0" max="99.99" step="any" value="10" required></div>
+            <div class="field"><label for="fixedFee">Fixed fee ($)</label><input type="number" id="fixedFee" name="fixedFee" min="0" step="any" value="0.3" required></div>
+            <div class="field"><label for="target">Target margin (%)</label><input type="number" id="target" name="target" min="0" max="99.99" step="any" value="30" required></div>
+          </div>
+          <p class="field-note">Check your platform’s current fees and what they apply to. This estimate applies the percentage fee to the sale price.</p>
+        </div>
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <h2>Results</h2>
+          <dl>
+            <div class="primary"><dt>Profit after fees</dt><dd data-result="profit" data-format="money">$19.70</dd></div>
+            <div><dt>Profit margin</dt><dd data-result="margin" data-format="percent">39.4%</dd></div>
+            <div class="primary"><dt>Minimum price at target margin</dt><dd data-result="targetPrice" data-format="money">$42.17</dd></div>
+          </dl>
+          <p class="message" data-message></p>
+        </div>
+      </form>
+      <div class="guide">
+        <section aria-labelledby="method-title">
+          <h2 id="method-title">How it works</h2>
+          <p>Profit = sale price × (1 − fee rate) − item cost − shipping − fixed fee. Margin = profit ÷ sale price. Target price = (item cost + shipping + fixed fee) ÷ (1 − fee rate − target margin), rounded up to the next cent where needed. Use decimals for percentages.</p>
+          <p><strong>Worked example.</strong> A $50 sale with a $20 item cost, $5 shipping, a 10% fee, and a $0.30 fixed fee earns $19.70 at a 39.4% margin. For a 30% margin, divide $25.30 by 0.60 and round up to $42.17.</p>
+        </section>
+        <section aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>What goes in the shipping field?</dt><dd>Enter the amount you pay to ship the sale. If the buyer pays for shipping and the platform charges fees on that amount, include that revenue in the sale price.</dd>
+            <dt>Why is the margin blank when the sale price is zero?</dt><dd>Margin divides profit by sale revenue. A zero sale price leaves the margin undefined.</dd>
+            <dt>Why won’t my target margin calculate?</dt><dd>The percentage fee and target margin must add to less than 100% so some revenue remains to cover costs.</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="template" aria-labelledby="template-title">
+        <h2 id="template-title">Compare profit across products</h2>
+        <p>Track costs, selling fees, and margins for more than one SKU in the workbook.</p>
+        <ul>
+          <li><a href="https://payhip.com/b/096Ng">Online Seller SKU Margin Calculator</a></li>
+        </ul>
+      </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>

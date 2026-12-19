@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Co-Host Commission Calculator | Tradesheet Studio</title>
+  <meta name="description" content="Calculate short-term rental co-host commission on gross booking revenue or revenue net of cleaning. See platform fees and estimated owner payout.">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html">← All calculators</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Short-term rentals</p>
+      <h1>Co-Host Commission Calculator</h1>
+      <p>See how the commission basis affects what the co-host earns and what the owner receives.</p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate with your own numbers. The worked example below uses the starting values.</p></noscript>
+      <form class="calculator" data-calc="cohost" aria-labelledby="cohost-title">
+        <div class="inputs">
+          <h2 id="cohost-title">Enter the booking amounts</h2>
+          <div class="fields">
+            <div class="field"><label for="revenue">Gross booking revenue ($)</label><input type="number" id="revenue" name="revenue" min="0" step="any" value="1000" required></div>
+            <div class="field"><label for="cleaningFee">Cleaning fee paid out ($)</label><input type="number" id="cleaningFee" name="cleaningFee" min="0" step="any" value="150" required></div>
+            <div class="field"><label for="platformRate">Platform fee (%)</label><input type="number" id="platformRate" name="platformRate" min="0" max="100" step="any" value="3" required></div>
+            <div class="field"><label for="commissionRate">Co-host commission (%)</label><input type="number" id="commissionRate" name="commissionRate" min="0" max="100" step="any" value="20" required></div>
+            <div class="field wide"><label for="basis">Commission basis</label><select id="basis" name="basis"><option value="net">Net of cleaning</option><option value="gross">Gross booking revenue</option></select></div>
+          </div>
+          <p class="field-note">Enter gross revenue including the cleaning amount, before platform fees. Enter the cleaning amount to deduct separately.</p>
+        </div>
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <h2>Results</h2>
+          <dl>
+            <div><dt>Commissionable revenue</dt><dd data-result="commissionBase" data-format="money">$850.00</dd></div>
+            <div><dt>Platform fee</dt><dd data-result="platformFee" data-format="money">$30.00</dd></div>
+            <div class="primary"><dt>Co-host commission</dt><dd data-result="commission" data-format="money">$170.00</dd></div>
+            <div class="primary"><dt>Owner payout</dt><dd data-result="ownerPayout" data-format="money">$650.00</dd></div>
+          </dl>
+          <p class="message" data-message></p>
+        </div>
+      </form>
+      <div class="guide">
+        <section aria-labelledby="method-title">
+          <h2 id="method-title">How it works</h2>
+          <p>The commission base is gross booking revenue or gross revenue less the cleaning fee. Multiply that base by the commission percentage. The platform fee is a percentage of gross revenue. Owner payout = gross revenue − cleaning fee − platform fee − commission.</p>
+          <p><strong>Worked example.</strong> On $1,000 of gross revenue with $150 for cleaning and a 3% platform fee, a 20% net-of-cleaning commission pays the co-host $170.00 and the owner $650.00. On a gross basis, commission is $200.00 and the owner receives $620.00.</p>
+        </section>
+        <section aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>Which commission basis should I use?</dt><dd>Use the basis in your co-host agreement. Gross applies the percentage to the whole booking. Net of cleaning deducts the cleaning amount first.</dd>
+            <dt>What if my booking total already excludes cleaning?</dt><dd>Enter the full amount before the cleaning deduction, including the amount you plan to show in the cleaning field.</dd>
+            <dt>Can the owner payout be negative?</dt><dd>Yes. A negative result means the combined cleaning, platform, and commission deductions exceed booking revenue.</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="template" aria-labelledby="template-title">
+        <h2 id="template-title">Prepare recurring owner statements</h2>
+        <p>Track bookings, owner payouts, occupancy, and profitability across stays.</p>
+        <ul>
+          <li><a href="https://payhip.com/b/dFfzk">STR Co-Host Payout, Occupancy &amp; Profit Workbook</a></li>
+        </ul>
+      </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>

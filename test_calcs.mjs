@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import calc from "./calc.js";
+
+function close(actual, expected) {
+  assert.ok(Math.abs(actual - expected) < 0.000001, `Expected ${expected}, received ${actual}`);
+}
+
+const sellerExample = { price: 50, item: 20, shipping: 5, feeRate: 10, fixedFee: 0.3, target: 30 };
+
+const cases = {
+  "Markup vs margin and directory example"() {
+    const result = calc.markupComparison({ cost: 100, rate: 25 });
+    close(result.markupPrice, 125);
+    close(result.marginPrice, 133.3333333333);
+    close(result.difference, 8.3333333333);
+    close(calc.convertPricingRate({ direction: "markup", value: 25 }).converted, 20);
+    close(calc.convertPricingRate({ direction: "margin", value: 20 }).converted, 25);
+    close(calc.convertPricingRate({ direction: "markup", value: 150 }).converted, 60);
+  },
+  "Rock salt worked example"() {
+    const values = { rate: 15, bagWeight: 50, bagPrice: 12 };
+    const expected = { squareFeet: 5000, pounds: 75, bags: 2, cost: 24 };
+    assert.deepEqual(calc.salt({ ...values, mode: "area", area: 5000 }), expected);
+    assert.deepEqual(calc.salt({ ...values, mode: "dimensions", length: 100, width: 50 }), expected);
+  },
+  "House cleaning worked example"() {
+    const inputs = { area: 1500, beds: 3, baths: 2, multiplier: 1.5, hourly: 60, minutes: 60, minimum: 260 };
+    assert.deepEqual(calc.cleaning(inputs), { hours: 4, basePrice: 240, price: 260 });
+    assert.equal(calc.cleaning({ ...inputs, minimum: 200 }).price, 240);
+  },
+  "Co-host worked example on both bases"() {
+    const inputs = { revenue: 1000, cleaningFee: 150, platformRate: 3, commissionRate: 20 };
+    assert.deepEqual(calc.cohost({ ...inputs, basis: "net" }),
+      { commissionBase: 850, platformFee: 30, commission: 170, ownerPayout: 650 });
+    assert.deepEqual(calc.cohost({ ...inputs, basis: "gross" }),
+      { commissionBase: 1000, platformFee: 30, commission: 200, ownerPayout: 620 });
+  },
+  "Trucking and load worked example"() {
+    const result = calc.trucking({ fixed: 5500, variable: 6500, miles: 8000, target: 20 });
+    assert.deepEqual(result, { monthlyCost: 12000, costPerMile: 1.5, breakeven: 1.5, minimumRate: 1.88 });
+    const load = calc.evaluateLoad({ costPerMile: result.costPerMile, pay: 800, loaded: 400, deadhead: 50 });
+    assert.equal(load.tripMiles, 450);
+    assert.equal(load.tripCost, 675);
+    assert.equal(load.profit, 125);
+    close(load.rate, 1.7777777778);
+  },
+  "Detailing dilution worked example"() {
+    assert.deepEqual(calc.dilution({ ratio: 9, volume: 32, bottleCost: 20, bottleSize: 128 }),
+      { concentrate: 3.2, water: 28.8, cost: 0.5 });
+  },
+  "Online seller worked example"() {
+    const result = calc.seller(sellerExample);
+    close(result.profit, 19.7);
+    close(result.margin, 39.4);
+    assert.equal(result.targetPrice, 42.17);
+    const achieved = calc.seller({ ...sellerExample, price: result.targetPrice });
+    assert.ok(achieved.margin >= sellerExample.target);
+    assert.ok(calc.seller({ ...sellerExample, price: result.targetPrice - 0.01 }).margin < sellerExample.target);
+  },
+  "Zero, blank, and out-of-range inputs"() {
+    const salt = { area: 0, rate: 15, bagWeight: 50, bagPrice: null };
+    assert.deepEqual(calc.salt(salt), { squareFeet: 0, pounds: 0, bags: 0, cost: null });
+    assert.throws(() => calc.salt({ ...salt, bagWeight: 0 }), RangeError);
+    assert.throws(() => calc.markupComparison({ cost: null, rate: 25 }), RangeError);
+    assert.throws(() => calc.markupComparison({ cost: 1, rate: 100 }), RangeError);
+    assert.throws(() => calc.cohost({ revenue: 0, cleaningFee: 5, platformRate: 0, commissionRate: 0 }), RangeError);
+    assert.throws(() => calc.trucking({ fixed: 1, variable: 1, miles: 0, target: 0 }), RangeError);
+    assert.throws(() => calc.evaluateLoad({ costPerMile: 1, pay: 0, loaded: 0, deadhead: 0 }), RangeError);
+    assert.deepEqual(calc.dilution({ ratio: 0, volume: 32, bottleCost: null, bottleSize: null }),
+      { concentrate: 32, water: 0, cost: null });
+    assert.equal(calc.dilution({ ratio: 9, volume: 32, bottleCost: 20, bottleSize: null }).cost, null);
+    assert.equal(calc.seller({ ...sellerExample, price: 0 }).margin, null);
+    assert.equal(calc.seller({ ...sellerExample, feeRate: 58.6, target: 41.4 }).targetPrice, null);
+  }
+};
+
+let failures = 0;
+for (const [name, run] of Object.entries(cases)) {
+  try {
+    run();
+    console.log("PASS " + name);
+  } catch (error) {
+    failures++;
+    console.error("FAIL " + name, error);
+  }
+}
+if (failures) process.exitCode = 1;

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markup vs Margin Calculator for Contractors | Tradesheet Studio</title>
+  <meta name="description" content="Compare markup pricing with target margin on the same contractor job, see the dollar difference, and convert markup to margin or margin to markup.">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html">← All calculators</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Contractor pricing</p>
+      <h1>Markup vs Margin Calculator for Contractors</h1>
+      <p>Enter your job cost and compare what the same percentage does to your selling price.</p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate with your own numbers. The worked example below uses the starting values.</p></noscript>
+      <form class="calculator" data-calc="markupComparison" aria-labelledby="markupComparison-title">
+        <div class="inputs">
+          <h2 id="markupComparison-title">Compare selling prices</h2>
+          <div class="fields">
+            <div class="field"><label for="cost">Job cost ($)</label><input type="number" id="cost" name="cost" min="0" step="any" value="100" required></div>
+            <div class="field"><label for="rate">Comparison percentage (%)</label><input type="number" id="rate" name="rate" min="0" max="99.99" step="any" value="25" required></div>
+          </div>
+          <p class="field-note">Use a percentage below 100% to compare both methods.</p>
+        </div>
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <h2>Results</h2>
+          <dl>
+            <div><dt>Price using markup</dt><dd data-result="markupPrice" data-format="money">$125.00</dd></div>
+            <div class="primary"><dt>Price using margin</dt><dd data-result="marginPrice" data-format="money">$133.33</dd></div>
+            <div><dt>Price difference</dt><dd data-result="difference" data-format="money">$8.33</dd></div>
+          </dl>
+          <p class="message" data-message></p>
+        </div>
+      </form>
+      <form class="calculator" data-calc="convertPricingRate" aria-labelledby="convertPricingRate-title">
+        <div class="inputs">
+          <h2 id="convertPricingRate-title">Convert markup and margin</h2>
+          <div class="fields">
+            <div class="field"><label for="direction">Convert from</label><select id="direction" name="direction"><option value="markup">Markup to margin</option><option value="margin">Margin to markup</option></select></div>
+            <div class="field"><label data-conversion-input for="value">Markup (%)</label><input type="number" id="value" name="value" min="0" step="any" value="25" required></div>
+          </div>
+        </div>
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <h2>Results</h2>
+          <dl>
+            <div class="primary"><dt data-conversion-result>Equivalent margin</dt><dd data-result="converted" data-format="percent">20%</dd></div>
+          </dl>
+          <p class="message" data-message></p>
+        </div>
+      </form>
+      <div class="guide">
+        <section aria-labelledby="method-title">
+          <h2 id="method-title">How it works</h2>
+          <p>Markup is profit divided by cost. Margin is profit divided by selling price. Price with markup = cost × (1 + markup). Price with margin = cost ÷ (1 − margin). Convert markup to margin with markup ÷ (1 + markup), or margin to markup with margin ÷ (1 − margin). Use decimals in the formulas.</p>
+          <p><strong>Worked example.</strong> On a $100 job, a 25% markup gives a $125.00 price and a 20% margin. A 25% margin requires $133.33, about $8.33 more.</p>
+        </section>
+        <section aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>Why is the margin price higher?</dt><dd>Margin uses the selling price as its denominator. Reaching the same percentage therefore takes a higher price on a positive job cost.</dd>
+            <dt>Can markup be greater than 100%?</dt><dd>Yes. Select markup to margin in the converter and enter any nonnegative markup. The side-by-side comparison stays below 100% so it can calculate both prices.</dd>
+            <dt>What should I include in job cost?</dt><dd>Include the labor, materials, and allocated overhead you want the price to cover. The result is only as complete as the cost you enter.</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="template" aria-labelledby="template-title">
+        <h2 id="template-title">Take it to the workbook</h2>
+        <p>Build repeatable HVAC job prices and keep your service price book in one place.</p>
+        <ul>
+          <li><a href="https://payhip.com/b/jYS4g">HVAC Flat-Rate Pricing Workbook</a></li>
+        </ul>
+      </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>

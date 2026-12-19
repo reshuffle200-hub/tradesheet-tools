@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Calculators for Trade &amp; Service Businesses | Tradesheet Studio</title>
+  <meta name="description" content="Free calculators for contractor markup, rock salt, house cleaning quotes, co-host commission, trucking cost per mile, detailing dilution, and seller profit.">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body class="directory">
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="#calculators">Browse calculators</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Free business tools</p>
+      <h1>Free Calculators for Trade &amp; Service Businesses</h1>
+      <p>Price a job, estimate supplies, or check what you’ll make. Choose a calculator for your trade.</p>
+    </div>
+    <ul class="tool-list" id="calculators" aria-label="Browse free calculators">
+      <li><a href="markup-vs-margin.html"><span class="tool-trade">Contractors</span><span><span class="tool-name">Markup vs Margin Calculator</span><span class="tool-description">Compare two prices for the same job cost.</span></span><span class="tool-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="salt-calculator.html"><span class="tool-trade">Snow removal</span><span><span class="tool-name">Rock Salt Calculator</span><span class="tool-description">Estimate pounds, whole bags, and cost for one application.</span></span><span class="tool-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="cleaning-quote.html"><span class="tool-trade">House cleaning</span><span><span class="tool-name">House Cleaning Price Calculator</span><span class="tool-description">Estimate labor hours and turn them into a quote.</span></span><span class="tool-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="cohost-commission.html"><span class="tool-trade">Short-term rentals</span><span><span class="tool-name">Co-Host Commission Calculator</span><span class="tool-description">Compare gross and net-of-cleaning commission.</span></span><span class="tool-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="trucking-cost-per-mile.html"><span class="tool-trade">Trucking</span><span><span class="tool-name">Trucking Cost Per Mile Calculator</span><span class="tool-description">Find a minimum rate and evaluate a load.</span></span><span class="tool-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="dilution-ratio.html"><span class="tool-trade">Auto detailing</span><span><span class="tool-name">Detailing Dilution Ratio Calculator</span><span class="tool-description">Measure concentrate and water for any container.</span></span><span class="tool-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="selling-fee-profit.html"><span class="tool-trade">Online selling</span><span><span class="tool-name">Online Seller Profit Calculator</span><span class="tool-description">Calculate profit after fees and price for a target margin.</span></span><span class="tool-arrow" aria-hidden="true">→</span></a></li>
+    </ul>
+    <h2 class="directory-example">Quick job pricing check</h2>
+    <noscript><p>Enable JavaScript to calculate with your own numbers. The worked example below uses the starting values.</p></noscript>
+      <form class="calculator" data-calc="markupComparison" aria-labelledby="markupComparison-title">
+        <div class="inputs">
+          <h2 id="markupComparison-title">Compare selling prices</h2>
+          <div class="fields">
+            <div class="field"><label for="cost">Job cost ($)</label><input type="number" id="cost" name="cost" min="0" step="any" value="100" required></div>
+            <div class="field"><label for="rate">Comparison percentage (%)</label><input type="number" id="rate" name="rate" min="0" max="99.99" step="any" value="25" required></div>
+          </div>
+          <p class="field-note">Use a percentage below 100% to compare both methods.</p>
+        </div>
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <h2>Results</h2>
+          <dl>
+            <div><dt>Price using markup</dt><dd data-result="markupPrice" data-format="money">$125.00</dd></div>
+            <div class="primary"><dt>Price using margin</dt><dd data-result="marginPrice" data-format="money">$133.33</dd></div>
+            <div><dt>Price difference</dt><dd data-result="difference" data-format="money">$8.33</dd></div>
+          </dl>
+          <p class="message" data-message></p>
+        </div>
+      </form>
+      <div class="guide">
+        <section aria-labelledby="method-title">
+          <h2 id="method-title">How it works</h2>
+          <p>Markup is profit divided by cost. Margin is profit divided by selling price. Price with markup = cost × (1 + markup). Price with margin = cost ÷ (1 − margin). Convert markup to margin with markup ÷ (1 + markup), or margin to markup with margin ÷ (1 − margin). Use decimals in the formulas.</p>
+          <p><strong>Worked example.</strong> On a $100 job, a 25% markup gives a $125.00 price and a 20% margin. A 25% margin requires $133.33, about $8.33 more.</p>
+        </section>
+        <section aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>Are these calculators free?</dt><dd>Yes. Open any calculator and enter your own figures.</dd>
+            <dt>Can I calculate offline?</dt><dd>Yes. Keep the relevant HTML file, style.css, calc.js, and page.js together in the same folder.</dd>
+            <dt>Which costs belong in a job estimate?</dt><dd>Use the costs you’ll incur for the job, including the labor, materials, and overhead you want your price to recover.</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="template" aria-labelledby="template-title">
+        <h2 id="template-title">Build a flat-rate price book</h2>
+        <p>Use the workbook to organize repeat HVAC services and their prices.</p>
+        <ul>
+          <li><a href="https://payhip.com/b/jYS4g">HVAC Flat-Rate Pricing Workbook</a></li>
+        </ul>
+      </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>

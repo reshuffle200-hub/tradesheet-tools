@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rock Salt Calculator: Bags per Parking Lot or Driveway | Tradesheet Studio</title>
+  <meta name="description" content="Find how many pounds and bags of rock salt a parking lot or driveway takes. Enter square footage or dimensions, application rate, and bag size.">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html">← All calculators</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Snow and ice service</p>
+      <h1>Rock Salt Calculator: Bags per Parking Lot or Driveway</h1>
+      <p>Estimate material for one application and see how many whole bags to buy.</p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate with your own numbers. The worked example below uses the starting values.</p></noscript>
+      <form class="calculator" data-calc="salt" aria-labelledby="salt-title">
+        <div class="inputs">
+          <h2 id="salt-title">Enter the area and bag details</h2>
+          <div class="fields">
+            <div class="field wide"><label for="mode">Measure the area by</label><select id="mode" name="mode"><option value="area">Square footage</option><option value="dimensions">Length × width</option></select></div>
+            <fieldset class="wide" data-mode="area" aria-label="Measured area"><div class="field"><label for="area">Area (sq ft)</label><input type="number" id="area" name="area" min="0" step="any" value="5000" required></div></fieldset>
+            <fieldset class="fields wide" data-mode="dimensions" aria-label="Lot dimensions" hidden disabled><div class="field"><label for="length">Length (ft)</label><input type="number" id="length" name="length" min="0" step="any" value="100" required></div><div class="field"><label for="width">Width (ft)</label><input type="number" id="width" name="width" min="0" step="any" value="50" required></div></fieldset>
+            <div class="field"><label for="rate">Rate (lb per 1,000 sq ft)</label><input type="number" id="rate" name="rate" min="0" step="any" value="15" required></div>
+            <div class="field"><label for="bagWeight">Bag weight (lb)</label><input type="number" id="bagWeight" name="bagWeight" min="0" step="any" value="50" required></div>
+            <div class="field"><label for="bagPrice">Price per bag ($)</label><input type="number" id="bagPrice" name="bagPrice" min="0" step="any" value="12"></div>
+          </div>
+          <p class="field-note">The 15 lb per 1,000 sq ft default is for the example. Set the rate using your product label and site conditions. Leave bag price blank if you only need quantities.</p>
+        </div>
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <h2>Results</h2>
+          <dl>
+            <div><dt>Area treated</dt><dd data-result="squareFeet" data-format="area">5,000 sq ft</dd></div>
+            <div><dt>Salt needed</dt><dd data-result="pounds" data-format="pounds">75 lb</dd></div>
+            <div class="primary"><dt>Whole bags to buy</dt><dd data-result="bags" data-format="number">2</dd></div>
+            <div><dt>Purchase cost</dt><dd data-result="cost" data-format="money">$24.00</dd></div>
+          </dl>
+          <p class="message" data-message></p>
+        </div>
+      </form>
+      <div class="guide">
+        <section aria-labelledby="method-title">
+          <h2 id="method-title">How it works</h2>
+          <p>Area = length × width for a rectangle. Pounds = area ÷ 1,000 × application rate. Divide pounds by bag weight and round up to a whole bag. Purchase cost = whole bags × price per bag.</p>
+          <p><strong>Worked example.</strong> A 100 × 50 ft lot is 5,000 sq ft. At 15 lb per 1,000 sq ft, one application uses 75 lb. Buy two 50 lb bags at $12 each for $24.00.</p>
+        </section>
+        <section aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>How do I measure an irregular lot?</dt><dd>Divide the paved area into rectangles, add their areas, and enter the total as square footage.</dd>
+            <dt>Should I always use 15 lb per 1,000 sq ft?</dt><dd>Use the rate on your product label for the surface and conditions you’re treating. The default only supplies a starting example.</dd>
+            <dt>Does purchase cost include leftover salt?</dt><dd>Yes. The calculator prices whole bags, including any material left over after the application.</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="template" aria-labelledby="template-title">
+        <h2 id="template-title">Track salt and snow service</h2>
+        <p>Record applications, material use, and service visits in the matching logs.</p>
+        <ul>
+          <li><a href="https://payhip.com/b/MxEaY">Salt &amp; Ice-Melt Log</a></li>
+          <li><a href="https://payhip.com/b/qlF38">Snow Removal Log</a></li>
+        </ul>
+      </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>

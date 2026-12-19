@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /tradesheet-tools/
+Sitemap: https://reshuffle200-hub.github.io/tradesheet-tools/sitemap.xml

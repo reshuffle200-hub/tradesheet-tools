@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detailing Dilution Ratio Calculator | Tradesheet Studio</title>
+  <meta name="description" content="Convert a 1:N detailing dilution ratio into fluid ounces of concentrate and water for any container. Estimate concentrate cost per mix.">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html">← All calculators</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Auto detailing</p>
+      <h1>Detailing Dilution Ratio Calculator</h1>
+      <p>Measure concentrate and water for a 1:N mix, then see how much concentrate costs per bottle of mixed solution.</p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate with your own numbers. The worked example below uses the starting values.</p></noscript>
+      <form class="calculator" data-calc="dilution" aria-labelledby="dilution-title">
+        <div class="inputs">
+          <h2 id="dilution-title">Set the ratio and container size</h2>
+          <div class="fields">
+            <div class="field"><label for="ratio">Water parts per 1 part concentrate</label><input type="number" id="ratio" name="ratio" min="0" step="any" value="9" required></div>
+            <div class="field"><label for="volume">Finished mix (fl oz)</label><input type="number" id="volume" name="volume" min="0" step="any" value="32" required></div>
+            <div class="field"><label for="bottleCost">Concentrate bottle price ($)</label><input type="number" id="bottleCost" name="bottleCost" min="0" step="any" value="20"></div>
+            <div class="field"><label for="bottleSize">Concentrate bottle size (fl oz)</label><input type="number" id="bottleSize" name="bottleSize" min="0" step="any" value="128"></div>
+          </div>
+          <p class="field-note">For 1:9, enter 9 water parts. Fill in both concentrate bottle fields to estimate cost.</p>
+        </div>
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <h2>Results</h2>
+          <dl>
+            <div class="primary"><dt>Concentrate</dt><dd data-result="concentrate" data-format="ounces">3.2 fl oz</dd></div>
+            <div class="primary"><dt>Water</dt><dd data-result="water" data-format="ounces">28.8 fl oz</dd></div>
+            <div><dt>Concentrate cost per mix</dt><dd data-result="cost" data-format="money">$0.50</dd></div>
+          </dl>
+          <p class="message" data-message></p>
+        </div>
+      </form>
+      <div class="guide">
+        <section aria-labelledby="method-title">
+          <h2 id="method-title">How it works</h2>
+          <p>Concentrate = finished volume ÷ (1 + water parts). Water = finished volume − concentrate. Concentrate cost per mix = concentrate used × bottle price ÷ bottle volume.</p>
+          <p><strong>Worked example.</strong> For 32 fl oz at 1:9, divide by 10 total parts to get 3.2 fl oz of concentrate. Add 28.8 fl oz of water. A 128 fl oz concentrate bottle that costs $20 gives a $0.50 concentrate cost for the mix.</p>
+        </section>
+        <section aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>Does 1:9 mean nine total parts?</dt><dd>It means one part concentrate plus nine parts water, for ten total parts. Check the ratio order on the product label.</dd>
+            <dt>Can I measure in milliliters?</dt><dd>The same ratio works in milliliters. Convert your measurements to fluid ounces before entering them here.</dd>
+            <dt>Does the mix cost include water?</dt><dd>The result covers the concentrate you use. Add water and packaging costs separately if you track them.</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="template" aria-labelledby="template-title">
+        <h2 id="template-title">Track detailing costs by service</h2>
+        <p>Use the workbook to connect dilution and supply costs to quotes and job profit.</p>
+        <ul>
+          <li><a href="https://payhip.com/b/7TCoy">Mobile Auto Detailing Quote, Dilution &amp; Profit Workbook</a></li>
+        </ul>
+      </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>
