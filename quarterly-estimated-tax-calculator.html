@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quarterly Estimated Tax Calculator for Self-Employed (2027) | Tradesheet Studio</title>
+  <meta name="description" content="Estimate 2027 self-employment tax, federal income tax, state tax, and quarterly Form 1040-ES payments using 2027 IRS brackets and standard deductions.">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="page.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is self-employment tax calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Self-employment tax applies to 92.35% of net self-employment profit. That base is taxed at 12.4% for Social Security (up to the $192,300 wage base in 2027) plus 2.9% for Medicare. Half of the SE tax is deductible when calculating federal taxable income."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When are 2027 quarterly estimated tax payments due?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The four 2027 federal estimated tax due dates are April 15, 2027; June 15, 2027; September 15, 2027; and January 18, 2028."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I avoid an underpayment penalty?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Paying at least 100% of last year's total tax (110% if your prior-year AGI exceeded $150,000) in four timely installments generally avoids federal underpayment penalties; see IRS Form 1040-ES."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html">← All calculators</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Self-employed taxes (2027)</p>
+      <h1>Quarterly Estimated Tax Calculator for Self-Employed (2027)</h1>
+      <p>Estimate your 2027 self-employment tax, federal income tax, optional state tax, and quarterly installment amount.</p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate with your own numbers. The worked example below uses the starting values.</p></noscript>
+    <form class="calculator" data-calc="quarterlyTax" aria-labelledby="quarterlyTax-title">
+      <div class="inputs">
+        <h2 id="quarterlyTax-title">Enter 2027 income and filing details</h2>
+        <div class="fields">
+          <div class="field"><label for="netProfit">Expected 2027 net self-employment profit ($)</label><input type="number" id="netProfit" name="netProfit" min="0" step="any" value="85000" required></div>
+          <div class="field">
+            <label for="filingStatus">Filing status</label>
+            <select id="filingStatus" name="filingStatus">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married filing jointly</option>
+              <option value="mfs">Married filing separately</option>
+              <option value="hoh">Head of household</option>
+            </select>
+          </div>
+          <div class="field"><label for="otherIncome">Other taxable income ($)</label><input type="number" id="otherIncome" name="otherIncome" min="0" step="any" value="0" required></div>
+          <div class="field"><label for="stateRate">State tax (%)</label><input type="number" id="stateRate" name="stateRate" min="0" max="99.99" step="any" value="0" required></div>
+          <div class="field wide"><label for="paymentsMade">Estimated payments already made ($)</label><input type="number" id="paymentsMade" name="paymentsMade" min="0" step="any" value="0" required></div>
+        </div>
+        <p class="field-note"><strong>2027 due dates:</strong> Apr 15, 2027 · Jun 15, 2027 · Sep 15, 2027 · Jan 18, 2028.</p>
+        <p class="field-note"><strong>Important:</strong> Estimate only, not tax advice. Uses 2027 IRS figures (Rev. Proc. 2026-35) and the 2027 Social Security wage base ($192,300). Does not include the QBI deduction, credits, or Additional Medicare Tax. Paying at least 100% of last year's tax (110% if AGI over $150,000) in four installments generally avoids underpayment penalties; see Form 1040-ES.</p>
+      </div>
+      <div class="results" aria-live="polite" aria-atomic="true">
+        <h2>Results</h2>
+        <dl>
+          <div><dt>Self-employment tax</dt><dd data-result="seTax" data-format="money">$12,010.12</dd></div>
+          <div><dt>Federal income tax</dt><dd data-result="incomeTax" data-format="money">$8,268.39</dd></div>
+          <div><dt>State tax estimate</dt><dd data-result="stateTax" data-format="money">$0.00</dd></div>
+          <div><dt>Total estimated tax</dt><dd data-result="totalTax" data-format="money">$20,278.51</dd></div>
+          <div><dt>Remaining after payments made</dt><dd data-result="remainingTax" data-format="money">$20,278.51</dd></div>
+          <div class="primary"><dt>Per-quarter payment (total ÷ 4)</dt><dd data-result="quarterlyPayment" data-format="money">$5,069.63</dd></div>
+        </dl>
+        <p class="message" data-message></p>
+      </div>
+    </form>
+    <div class="guide">
+      <section aria-labelledby="method-title">
+        <h2 id="method-title">How it works</h2>
+        <p>SE base = net profit × 0.9235. SE tax = 12.4% × min(SE base, $192,300) + 2.9% × SE base. Taxable income = max(0, net profit + other income − (SE tax ÷ 2) − 2027 standard deduction). Federal income tax uses 2027 brackets, state estimate = net profit × state %, and per-quarter payment = total ÷ 4.</p>
+        <p><strong>Worked example.</strong> Single filer with $85,000 net profit and $0 other income: SE base is $78,497.50, SE tax is $12,010.12, half-SE deduction is $6,005.06, and taxable income after the $16,600 standard deduction is $62,394.94. Federal income tax is $8,268.39, total federal tax is $20,278.51, and each quarterly payment is $5,069.63.</p>
+      </section>
+      <section aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <dl class="faq">
+          <dt>How is self-employment tax calculated?</dt><dd>Self-employment tax applies to 92.35% of net self-employment profit. That base is taxed at 12.4% for Social Security (up to the $192,300 wage base in 2027) plus 2.9% for Medicare. Half of the SE tax is deductible when calculating federal taxable income.</dd>
+          <dt>When are 2027 quarterly estimated tax payments due?</dt><dd>The four 2027 federal estimated tax due dates are April 15, 2027; June 15, 2027; September 15, 2027; and January 18, 2028.</dd>
+          <dt>How do I avoid an underpayment penalty?</dt><dd>Paying at least 100% of last year's total tax (110% if your prior-year AGI exceeded $150,000) in four timely installments generally avoids federal underpayment penalties; see IRS Form 1040-ES.</dd>
+        </dl>
+      </section>
+    </div>
+    <aside class="template" aria-labelledby="template-title">
+      <h2 id="template-title">Stay ahead of quarterly deadlines</h2>
+      <p>Track income, deductible expenses, safe-harbor targets, and 2027 Form 1040-ES due dates in one spreadsheet.</p>
+      <ul>
+        <li><a href="https://payhip.com/b/9Orqw">Self-Employed Quarterly Tax Tracker 2027</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>

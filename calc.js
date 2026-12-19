@@ -222,10 +222,88 @@
     return finiteResults({ laborCost, costPerUnit, suggestedPrice, roundedPrice });
   }
 
+  function roundCents(value) {
+    return Math.round((value + 1e-12) * 100) / 100;
+  }
+
+  function mileageDeduction({ miles, rate, parkingTolls }) {
+    const mileageAmount = roundCents(
+      nonnegative(miles, "Business miles") * nonnegative(rate, "Rate per mile")
+    );
+    const tolls = nonnegative(parkingTolls, "Business parking and tolls");
+    const deduction = roundCents(mileageAmount + tolls);
+    return finiteResults({ mileageAmount, deduction });
+  }
+
+  const STANDARD_DEDUCTION_2027 = {
+    single: 16600,
+    mfj: 33200,
+    mfs: 16600,
+    hoh: 24925
+  };
+
+  const BRACKETS_2027 = {
+    single: [[0, 0.10], [12800, 0.12], [52025, 0.22], [109125, 0.24], [208325, 0.32], [264550, 0.35], [661375, 0.37]],
+    mfj: [[0, 0.10], [25600, 0.12], [104050, 0.22], [218250, 0.24], [416650, 0.32], [529100, 0.35], [793650, 0.37]],
+    hoh: [[0, 0.10], [18250, 0.12], [69650, 0.22], [109100, 0.24], [208300, 0.32], [264550, 0.35], [661350, 0.37]],
+    mfs: [[0, 0.10], [12800, 0.12], [52025, 0.22], [109125, 0.24], [208325, 0.32], [264550, 0.35], [396825, 0.37]]
+  };
+
+  function federalIncomeTax(taxableIncome, filingStatus) {
+    const brackets = BRACKETS_2027[filingStatus];
+    if (!brackets) {
+      throw new RangeError("Select a valid filing status.");
+    }
+    const taxable = nonnegative(taxableIncome, "Taxable income");
+    let tax = 0;
+    for (let i = 0; i < brackets.length; i++) {
+      const lower = brackets[i][0];
+      const rate = brackets[i][1];
+      const upper = i + 1 < brackets.length ? brackets[i + 1][0] : Infinity;
+      if (taxable > lower) {
+        tax += (Math.min(taxable, upper) - lower) * rate;
+      }
+    }
+    return roundCents(tax);
+  }
+
+  function quarterlyTax({ netProfit, filingStatus, otherIncome, stateRate, paymentsMade }) {
+    if (!Object.prototype.hasOwnProperty.call(STANDARD_DEDUCTION_2027, filingStatus)) {
+      throw new RangeError("Select a valid filing status.");
+    }
+    const net = nonnegative(netProfit, "Net self-employment profit");
+    const other = nonnegative(otherIncome, "Other taxable income");
+    const statePct = percent(stateRate, "State tax percentage");
+    const paid = nonnegative(paymentsMade, "Estimated payments already made");
+
+    const seBase = roundCents(net * 0.9235);
+    const seTax = roundCents(0.124 * Math.min(seBase, 192300) + 0.029 * seBase);
+    const halfSe = roundCents(seTax / 2);
+    const standardDeduction = STANDARD_DEDUCTION_2027[filingStatus];
+    const taxableIncome = Math.max(0, roundCents(net + other - halfSe - standardDeduction));
+    const incomeTax = federalIncomeTax(taxableIncome, filingStatus);
+    const stateTax = roundCents(net * statePct);
+    const totalTax = roundCents(seTax + incomeTax + stateTax);
+    const remainingTax = Math.max(0, roundCents(totalTax - paid));
+    const quarterlyPayment = roundCents(totalTax / 4);
+
+    return finiteResults({
+      seBase,
+      seTax,
+      halfSe,
+      taxableIncome,
+      incomeTax,
+      stateTax,
+      totalTax,
+      remainingTax,
+      quarterlyPayment
+    });
+  }
+
   const calculators = {
     markupComparison, convertPricingRate, salt, cleaning, cohost,
     trucking, evaluateLoad, dilution, seller, seedStart,
-    floristRecipe, bakeryPricing
+    floristRecipe, bakeryPricing, mileageDeduction, federalIncomeTax, quarterlyTax
   };
 
   if (typeof module === "object" && module.exports) module.exports = calculators;

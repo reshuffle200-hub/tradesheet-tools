@@ -100,6 +100,34 @@ const cases = {
     close(result.suggestedPrice, 13.2992592593);
     assert.equal(result.roundedPrice, 13.5);
   },
+  "Mileage deduction worked example"() {
+    const result = calc.mileageDeduction({ miles: 1000, rate: 0.76, parkingTolls: 25 });
+    assert.deepEqual(result, { mileageAmount: 760, deduction: 785 });
+    assert.throws(() => calc.mileageDeduction({ miles: -1, rate: 0.76, parkingTolls: 0 }), RangeError);
+  },
+  "Quarterly estimated tax 2027 worked examples"() {
+    assert.equal(calc.federalIncomeTax(60000, "single"), 7741.5);
+    const single = calc.quarterlyTax({
+      netProfit: 85000, filingStatus: "single", otherIncome: 0, stateRate: 0, paymentsMade: 0
+    });
+    assert.equal(single.seBase, 78497.5);
+    assert.equal(single.seTax, 12010.12);
+    assert.equal(single.halfSe, 6005.06);
+    assert.equal(single.taxableIncome, 62394.94);
+    assert.equal(single.incomeTax, 8268.39);
+    assert.equal(single.stateTax, 0);
+    assert.equal(single.totalTax, 20278.51);
+    assert.equal(single.remainingTax, 20278.51);
+    assert.equal(single.quarterlyPayment, 5069.63);
+    const withStateAndPaid = calc.quarterlyTax({
+      netProfit: 85000, filingStatus: "mfj", otherIncome: 20000, stateRate: 5, paymentsMade: 4000
+    });
+    assert.equal(withStateAndPaid.stateTax, 4250);
+    assert.ok(withStateAndPaid.remainingTax < withStateAndPaid.totalTax);
+    assert.throws(() => calc.quarterlyTax({
+      netProfit: 85000, filingStatus: "invalid", otherIncome: 0, stateRate: 0, paymentsMade: 0
+    }), RangeError);
+  },
   "Zero, blank, and out-of-range inputs"() {
     const salt = { area: 0, rate: 15, bagWeight: 50, bagPrice: null };
     assert.deepEqual(calc.salt(salt), { squareFeet: 0, pounds: 0, bags: 0, cost: null });

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mileage Deduction Calculator | Tradesheet Studio</title>
+  <meta name="description" content="Calculate your standard business mileage tax deduction from business miles, the IRS mileage rate, and deductible business parking and tolls.">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="page.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are commuting miles between home and a regular workplace deductible?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Commuting miles between your home and a regular place of work are personal commuting expenses and are not deductible. Only qualifying business travel is deductible."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I deduct business parking fees and tolls on top of the standard mileage rate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Business-related parking fees and highway or bridge tolls can generally be added to your standard mileage deduction, while parking tickets and fines are not deductible."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What records should I keep to support a mileage deduction?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Keep a contemporaneous mileage log recording the date, destination, business purpose, and miles driven for each business trip, along with receipts for parking and tolls."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html">← All calculators</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Self-employed &amp; small business</p>
+      <h1>Mileage Deduction Calculator</h1>
+      <p>Estimate your standard mileage deduction from business miles driven, the IRS rate per mile, and business parking or tolls.</p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate with your own numbers. The worked example below uses the starting values.</p></noscript>
+    <form class="calculator" data-calc="mileageDeduction" aria-labelledby="mileageDeduction-title">
+      <div class="inputs">
+        <h2 id="mileageDeduction-title">Enter business mileage and expenses</h2>
+        <div class="fields">
+          <div class="field"><label for="miles">Business miles</label><input type="number" id="miles" name="miles" min="0" step="any" value="1000" required></div>
+          <div class="field"><label for="parkingTolls">Business parking and tolls ($)</label><input type="number" id="parkingTolls" name="parkingTolls" min="0" step="any" value="25" required></div>
+          <div class="field wide"><label for="rate">Latest published IRS business rate (from Jul 1, 2026). Use the 2027 rate once the IRS announces it.</label><input type="number" id="rate" name="rate" min="0" step="any" value="0.76" required></div>
+        </div>
+        <p class="field-note">Commuting miles between home and a regular workplace are not deductible. Only count qualifying business miles.</p>
+      </div>
+      <div class="results" aria-live="polite" aria-atomic="true">
+        <h2>Results</h2>
+        <dl>
+          <div><dt>Mileage deduction</dt><dd data-result="mileageAmount" data-format="money">$760.00</dd></div>
+          <div class="primary"><dt>Total deduction (incl. parking &amp; tolls)</dt><dd data-result="deduction" data-format="money">$785.00</dd></div>
+        </dl>
+        <p class="message" data-message></p>
+      </div>
+    </form>
+    <div class="guide">
+      <section aria-labelledby="method-title">
+        <h2 id="method-title">How it works</h2>
+        <p>Total deduction = (business miles × rate per mile) + business parking and tolls. Commuting miles are personal and cannot be included in business miles.</p>
+        <p><strong>Worked example.</strong> Driving 1,000 business miles at $0.76 per mile gives $760.00. Adding $25.00 in business parking and tolls brings the total deduction to $785.00.</p>
+      </section>
+      <section aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <dl class="faq">
+          <dt>Are commuting miles between home and a regular workplace deductible?</dt><dd>No. Commuting miles between your home and a regular place of work are personal commuting expenses and are not deductible. Only qualifying business travel is deductible.</dd>
+          <dt>Can I deduct business parking fees and tolls on top of the standard mileage rate?</dt><dd>Yes. Business-related parking fees and highway or bridge tolls can generally be added to your standard mileage deduction, while parking tickets and fines are not deductible.</dd>
+          <dt>What records should I keep to support a mileage deduction?</dt><dd>Keep a contemporaneous mileage log recording the date, destination, business purpose, and miles driven for each business trip, along with receipts for parking and tolls.</dd>
+        </dl>
+      </section>
+    </div>
+    <aside class="template" aria-labelledby="template-title">
+      <h2 id="template-title">Track every deductible mile</h2>
+      <p>Keep IRS-ready trip logs, parking receipts, and business expense totals in one place.</p>
+      <ul>
+        <li><a href="https://payhip.com/b/NYgko">2027 Mileage Log and Business Expense Tracker</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>
