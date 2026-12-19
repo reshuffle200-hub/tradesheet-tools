@@ -81,17 +81,29 @@
     return finiteResults({ hours, basePrice, price });
   }
 
+  function roundHalfUpCents(centsTimesPercent) {
+    // Round non-negative cent values half-up (e.g. 2500.5 -> 2501).
+    return Math.round(centsTimesPercent + 1e-12);
+  }
+
   function cohost({ revenue, cleaningFee, platformRate, commissionRate, basis }) {
-    nonnegative(revenue, "Gross booking revenue");
-    nonnegative(cleaningFee, "Cleaning fee");
-    if (cleaningFee > revenue) {
+    const revenueCents = Math.round(nonnegative(revenue, "Gross booking revenue") * 100);
+    const cleaningCents = Math.round(nonnegative(cleaningFee, "Cleaning fee") * 100);
+    if (cleaningCents > revenueCents) {
       throw new RangeError("The cleaning fee cannot exceed gross booking revenue.");
     }
-    const platformFee = revenue * (nonnegative(platformRate, "Platform fee percentage") / 100);
-    const commissionBase = basis === "gross" ? revenue : revenue - cleaningFee;
-    const commission = commissionBase * (nonnegative(commissionRate, "Commission percentage") / 100);
-    const ownerPayout = revenue - cleaningFee - platformFee - commission;
-    return finiteResults({ commissionBase, platformFee, commission, ownerPayout });
+    const platformPct = nonnegative(platformRate, "Platform fee percentage");
+    const commissionPct = nonnegative(commissionRate, "Commission percentage");
+    const platformFeeCents = roundHalfUpCents((revenueCents * platformPct) / 100);
+    const commissionBaseCents = basis === "gross" ? revenueCents : revenueCents - cleaningCents;
+    const commissionCents = roundHalfUpCents((commissionBaseCents * commissionPct) / 100);
+    const ownerPayoutCents = revenueCents - cleaningCents - platformFeeCents - commissionCents;
+    return finiteResults({
+      commissionBase: commissionBaseCents / 100,
+      platformFee: platformFeeCents / 100,
+      commission: commissionCents / 100,
+      ownerPayout: ownerPayoutCents / 100
+    });
   }
 
   function trucking({ fixed, variable, miles, target }) {
@@ -132,10 +144,18 @@
     const goal = percent(target, "Target margin");
     const profit = price * (1 - fee) - expenses;
     const remaining = 1 - (fee + goal);
+    let targetPrice = null;
+    if (expenses === 0) {
+      if (remaining >= -1e-12) {
+        targetPrice = 0.01;
+      }
+    } else if (remaining > Number.EPSILON) {
+      targetPrice = ceilCent(expenses / remaining);
+    }
     return finiteResults({
       profit,
       margin: price === 0 ? null : (profit / price) * 100,
-      targetPrice: remaining > Number.EPSILON ? ceilCent(expenses / remaining) : null
+      targetPrice
     });
   }
 
@@ -143,14 +163,36 @@
     if (typeof frost !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(frost)) {
       throw new RangeError("Enter your average last spring frost date.");
     }
+    const year = +frost.slice(0, 4);
+    const month = +frost.slice(5, 7);
+    const dayOfMonth = +frost.slice(8, 10);
+    if (year < 1900 || year > 2100) {
+      throw new RangeError("Last spring frost year must be between 1900 and 2100.");
+    }
     const day = 86400000;
-    const frostMs = Date.UTC(+frost.slice(0, 4), +frost.slice(5, 7) - 1, +frost.slice(8, 10));
+    const frostMs = Date.UTC(year, month - 1, dayOfMonth);
+    const check = new Date(frostMs);
+    if (!Number.isFinite(frostMs) || check.getUTCFullYear() !== year
+      || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== dayOfMonth) {
+      throw new RangeError("Enter a valid last spring frost date.");
+    }
     const indoor = nonnegative(weeksBefore, "Weeks before frost");
+    if (indoor > 20) throw new RangeError("Weeks before frost must be 20 or less.");
     if (!Number.isFinite(transplantWeeks)) throw new RangeError("Transplant weeks — Enter a value.");
+    if (transplantWeeks < -12 || transplantWeeks > 12) {
+      throw new RangeError("Transplant weeks must be between -12 and 12.");
+    }
+    const daysToMaturity = nonnegative(maturity, "Days to maturity");
+    if (daysToMaturity > 365) throw new RangeError("Days to maturity must be 365 or less.");
     const start = frostMs - indoor * 7 * day;
     const transplant = frostMs + transplantWeeks * 7 * day;
     if (transplant < start) throw new RangeError("Transplant date is before the indoor start date.");
-    const harvest = transplant + nonnegative(maturity, "Days to maturity") * day;
+    const harvest = transplant + daysToMaturity * day;
+    for (const ms of [start, transplant, harvest]) {
+      if (!Number.isFinite(ms) || Number.isNaN(new Date(ms).getTime())) {
+        throw new RangeError("Calculated date is outside the valid range.");
+      }
+    }
     return finiteResults({ start, transplant, harvest, indoorWeeks: (transplant - start) / (7 * day) });
   }
 

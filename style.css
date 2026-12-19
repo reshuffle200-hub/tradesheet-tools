@@ -87,7 +87,9 @@ input, select {
   color: var(--ink);
   background: transparent;
 }
-input:invalid { border-color: var(--accent); }
+input:invalid, input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--accent); }
+.field-error { margin: .3rem 0 0; color: var(--accent); font: .78rem/1.4 var(--mono); }
+.field-error:empty { display: none; }
 .field-note { margin: .8rem 0 0; font-size: .9rem; color: var(--muted); }
 .results dl { margin: 0; }
 .results dl > div { border-top: var(--rule); padding: .58rem 0 .66rem; }
@@ -125,6 +127,6 @@ input:invalid { border-color: var(--accent); }
   .tool-trade { grid-column: 1 / -1; }
 }
 
-@media (max-width: 23rem) {
+@media (max-width: 28rem) {
   .fields { grid-template-columns: minmax(0, 1fr); }
 }

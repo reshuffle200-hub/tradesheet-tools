@@ -34,6 +34,8 @@ const cases = {
       { commissionBase: 850, platformFee: 30, commission: 170, ownerPayout: 650 });
     assert.deepEqual(calc.cohost({ ...inputs, basis: "gross" }),
       { commissionBase: 1000, platformFee: 30, commission: 200, ownerPayout: 620 });
+    assert.deepEqual(calc.cohost({ revenue: 100.02, cleaningFee: 0, platformRate: 25, commissionRate: 25, basis: "gross" }),
+      { commissionBase: 100.02, platformFee: 25.01, commission: 25.01, ownerPayout: 50 });
   },
   "Trucking and load worked example"() {
     const result = calc.trucking({ fixed: 5500, variable: 6500, miles: 8000, target: 20 });
@@ -56,6 +58,10 @@ const cases = {
     const achieved = calc.seller({ ...sellerExample, price: result.targetPrice });
     assert.ok(achieved.margin >= sellerExample.target);
     assert.ok(calc.seller({ ...sellerExample, price: result.targetPrice - 0.01 }).margin < sellerExample.target);
+    const zeroCost = { price: 0, item: 0, shipping: 0, feeRate: 20, fixedFee: 0, target: 30 };
+    assert.equal(calc.seller(zeroCost).targetPrice, 0.01);
+    assert.equal(calc.seller({ ...zeroCost, target: 80 }).targetPrice, 0.01);
+    assert.equal(calc.seller({ ...zeroCost, target: 80.01 }).targetPrice, null);
   },
   "Seed starting worked example"() {
     const r = calc.seedStart({ frost: "2027-04-15", weeksBefore: 6, transplantWeeks: 2, maturity: 75 });
@@ -69,6 +75,14 @@ const cases = {
     assert.throws(() => calc.seedStart({ frost: "", weeksBefore: 6, transplantWeeks: 2, maturity: 75 }), RangeError);
     assert.throws(() => calc.seedStart({ frost: "2027-04-15", weeksBefore: 1, transplantWeeks: -3, maturity: 45 }), RangeError);
     assert.throws(() => calc.seedStart({ frost: "2027-04-15", weeksBefore: 6, transplantWeeks: null, maturity: 75 }), RangeError);
+    assert.throws(() => calc.seedStart({ frost: "0099-04-15", weeksBefore: 6, transplantWeeks: 2, maturity: 75 }), RangeError);
+    assert.throws(() => calc.seedStart({ frost: "1899-04-15", weeksBefore: 6, transplantWeeks: 2, maturity: 75 }), RangeError);
+    assert.throws(() => calc.seedStart({ frost: "2101-04-15", weeksBefore: 6, transplantWeeks: 2, maturity: 75 }), RangeError);
+    assert.throws(() => calc.seedStart({ frost: "2027-02-29", weeksBefore: 6, transplantWeeks: 2, maturity: 75 }), RangeError);
+    assert.throws(() => calc.seedStart({ frost: "2027-04-15", weeksBefore: 21, transplantWeeks: 2, maturity: 75 }), RangeError);
+    assert.throws(() => calc.seedStart({ frost: "2027-04-15", weeksBefore: 6, transplantWeeks: 13, maturity: 75 }), RangeError);
+    assert.throws(() => calc.seedStart({ frost: "2027-04-15", weeksBefore: 6, transplantWeeks: -13, maturity: 75 }), RangeError);
+    assert.throws(() => calc.seedStart({ frost: "2027-04-15", weeksBefore: 6, transplantWeeks: 2, maturity: 366 }), RangeError);
   },
   "Zero, blank, and out-of-range inputs"() {
     const salt = { area: 0, rate: 15, bagWeight: 50, bagPrice: null };
