@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wedding Florist Recipe Pricing Calculator | Tradesheet Studio</title>
+  <meta name="description" content="Calculate wedding floral retail prices from stem cost, flower markup, hardgoods cost and markup, and labor percentage.">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="page.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why is flower markup higher than hardgoods markup?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fresh stems are perishable and carry shrink, conditioning, and hydration waste, so florists typically mark up stems 3x to 3.5x while marking up reusable or non-perishable hardgoods around 2x."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does the labor percentage apply to?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Design labor is calculated as a percentage of flower retail (commonly 20% to 30% for wedding arrangements) and added on top of flower and hardgoods retail."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this include delivery and setup?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Recipe pricing covers stems, hardgoods, and design labor for the piece itself. Quote delivery, installation, and strike fees separately."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html">← All calculators</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Wedding floristry</p>
+      <h1>Wedding Florist Recipe Pricing Calculator</h1>
+      <p>Price a floral arrangement from wholesale stem cost, hardgoods, markups, and design labor.</p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate with your own numbers. The worked example below uses the starting values.</p></noscript>
+      <form class="calculator" data-calc="floristRecipe" aria-labelledby="floristRecipe-title">
+        <div class="inputs">
+          <h2 id="floristRecipe-title">Enter recipe costs and markups</h2>
+          <div class="fields">
+            <div class="field"><label for="stemCost">Stem cost total ($)</label><input type="number" id="stemCost" name="stemCost" min="0" step="any" value="93" required></div>
+            <div class="field"><label for="flowerMarkup">Flower markup multiplier</label><input type="number" id="flowerMarkup" name="flowerMarkup" min="0" step="any" value="3.0" required></div>
+            <div class="field"><label for="hardgoodsCost">Hardgoods cost ($)</label><input type="number" id="hardgoodsCost" name="hardgoodsCost" min="0" step="any" value="18" required></div>
+            <div class="field"><label for="hardgoodsMarkup">Hardgoods markup</label><input type="number" id="hardgoodsMarkup" name="hardgoodsMarkup" min="0" step="any" value="2.0" required></div>
+            <div class="field wide"><label for="laborRate">Labor (% of flower retail)</label><input type="number" id="laborRate" name="laborRate" min="0" step="any" value="25" required></div>
+          </div>
+          <p class="field-note">Use wholesale totals for stems and mechanics (vase, foam, wire, ribbon). Labor is applied as a percentage of flower retail.</p>
+        </div>
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <h2>Results</h2>
+          <dl>
+            <div><dt>Flower retail</dt><dd data-result="flowerRetail" data-format="money">$279.00</dd></div>
+            <div><dt>Hardgoods retail</dt><dd data-result="hardgoodsRetail" data-format="money">$36.00</dd></div>
+            <div><dt>Design labor</dt><dd data-result="labor" data-format="money">$69.75</dd></div>
+            <div class="primary"><dt>Total retail price</dt><dd data-result="totalRetail" data-format="money">$384.75</dd></div>
+          </dl>
+          <p class="message" data-message></p>
+        </div>
+      </form>
+      <div class="guide">
+        <section aria-labelledby="method-title">
+          <h2 id="method-title">How it works</h2>
+          <p>Flower retail = stem cost × flower markup. Hardgoods retail = hardgoods cost × hardgoods markup. Labor = flower retail × (labor % ÷ 100). Total retail price = flower retail + hardgoods retail + labor.</p>
+          <p><strong>Worked example.</strong> $93.00 in stems at a 3.0× markup gives $279.00 flower retail. $18.00 in hardgoods at a 2.0× markup gives $36.00 hardgoods retail. Labor at 25% of $279.00 adds $69.75, for a total retail price of $384.75.</p>
+        </section>
+        <section aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>Why is flower markup higher than hardgoods markup?</dt><dd>Fresh stems are perishable and carry shrink, conditioning, and hydration waste, so florists typically mark up stems 3× to 3.5× while marking up reusable or non-perishable hardgoods around 2×.</dd>
+            <dt>What does the labor percentage apply to?</dt><dd>Design labor is calculated as a percentage of flower retail (commonly 20% to 30% for wedding arrangements) and added on top of flower and hardgoods retail.</dd>
+            <dt>Does this include delivery and setup?</dt><dd>No. Recipe pricing covers stems, hardgoods, and design labor for the piece itself. Quote delivery, installation, and strike fees separately.</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="template" aria-labelledby="template-title">
+        <h2 id="template-title">Price a full wedding proposal</h2>
+        <p>Build stem counts, multi-recipe proposals, and event shopping lists in the workbook.</p>
+        <ul>
+          <li><a href="https://payhip.com/b/93khx">Wedding Florist Pricing Spreadsheet, $22</a></li>
+        </ul>
+      </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Bakery Pricing Calculator | Tradesheet Studio</title>
+  <meta name="description" content="Calculate home bakery cost per unit, suggested retail price at your target profit margin, and price rounded up to the next $0.25.">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="page.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What goes into the overhead percentage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Overhead covers indirect baking costs such as electricity, gas, water, oven wear, parchment, and cleaning supplies, applied as a percentage of ingredients plus labor."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why divide by (1 minus margin) instead of multiplying?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Target profit margin is a share of the final selling price, not a markup on cost. Dividing cost per unit by (1 - margin) ensures that the chosen percentage of the selling price remains as profit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why round the suggested price up to the next $0.25?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Rounding up to the next quarter keeps market and menu prices clean for cash handling while protecting your target margin."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html">← All calculators</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Cottage food &amp; baking</p>
+      <h1>Home Bakery Pricing Calculator</h1>
+      <p>Find your true cost per unit—including labor, overhead, and packaging—and price for a target profit margin.</p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate with your own numbers. The worked example below uses the starting values.</p></noscript>
+      <form class="calculator" data-calc="bakeryPricing" aria-labelledby="bakeryPricing-title">
+        <div class="inputs">
+          <h2 id="bakeryPricing-title">Enter batch costs and margin</h2>
+          <div class="fields">
+            <div class="field"><label for="ingredients">Ingredient cost per batch ($)</label><input type="number" id="ingredients" name="ingredients" min="0" step="any" value="2.55" required></div>
+            <div class="field"><label for="units">Units per batch</label><input type="number" id="units" name="units" min="0.01" step="any" value="2" required></div>
+            <div class="field"><label for="laborMinutes">Labor minutes per batch</label><input type="number" id="laborMinutes" name="laborMinutes" min="0" step="any" value="20" required></div>
+            <div class="field"><label for="hourlyWage">Hourly wage ($)</label><input type="number" id="hourlyWage" name="hourlyWage" min="0" step="any" value="22" required></div>
+            <div class="field"><label for="overheadRate">Overhead (% of ingredients + labor)</label><input type="number" id="overheadRate" name="overheadRate" min="0" step="any" value="12" required></div>
+            <div class="field"><label for="packaging">Packaging per unit ($)</label><input type="number" id="packaging" name="packaging" min="0" step="any" value="0.45" required></div>
+            <div class="field wide"><label for="targetMargin">Target profit margin (%)</label><input type="number" id="targetMargin" name="targetMargin" min="0" max="99.99" step="any" value="55" required></div>
+          </div>
+          <p class="field-note">Enter active hands-on minutes per batch and a target margin below 100%.</p>
+        </div>
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <h2>Results</h2>
+          <dl>
+            <div><dt>Labor cost per batch</dt><dd data-result="laborCost" data-format="money">$7.33</dd></div>
+            <div><dt>Cost per unit</dt><dd data-result="costPerUnit" data-format="money">$5.98</dd></div>
+            <div><dt>Suggested price</dt><dd data-result="suggestedPrice" data-format="money">$13.30</dd></div>
+            <div class="primary"><dt>Price rounded up ($0.25)</dt><dd data-result="roundedPrice" data-format="money">$13.50</dd></div>
+          </dl>
+          <p class="message" data-message></p>
+        </div>
+      </form>
+      <div class="guide">
+        <section aria-labelledby="method-title">
+          <h2 id="method-title">How it works</h2>
+          <p>Labor cost = (labor minutes ÷ 60) × hourly wage. Cost per unit = ((ingredients + labor) × (1 + overhead %)) ÷ units + packaging. Suggested price = cost per unit ÷ (1 − target margin %), then rounded up to the next $0.25.</p>
+          <p><strong>Worked example.</strong> $2.55 in ingredients, 2 units, 20 minutes at $22/hr ($7.33 labor), 12% overhead, and $0.45 packaging gives a cost per unit of $5.98 ((9.8833 × 1.12) ÷ 2 + 0.45 = 5.9847). At a 55% target margin, the suggested price is $13.30, which rounds up to $13.50.</p>
+        </section>
+        <section aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <dl class="faq">
+            <dt>What goes into the overhead percentage?</dt><dd>Overhead covers indirect baking costs such as electricity, gas, water, oven wear, parchment, and cleaning supplies, applied as a percentage of ingredients plus labor.</dd>
+            <dt>Why divide by (1 minus margin) instead of multiplying?</dt><dd>Target profit margin is a share of the final selling price, not a markup on cost. Dividing cost per unit by (1 − margin) ensures that the chosen percentage of the selling price remains as profit.</dd>
+            <dt>Why round the suggested price up to the next $0.25?</dt><dd>Rounding up to the next quarter keeps market and menu prices clean for cash handling while protecting your target margin.</dd>
+          </dl>
+        </section>
+      </div>
+      <aside class="template" aria-labelledby="template-title">
+        <h2 id="template-title">Cost your full bakery menu</h2>
+        <p>Track ingredient inventories, up to 15 recipes, market booth fees, and monthly profit in the workbook.</p>
+        <ul>
+          <li><a href="https://payhip.com/b/W4ZM7">Home Bakery Pricing Spreadsheet, $17</a></li>
+        </ul>
+      </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>

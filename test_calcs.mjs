@@ -84,6 +84,22 @@ const cases = {
     assert.throws(() => calc.seedStart({ frost: "2027-04-15", weeksBefore: 6, transplantWeeks: -13, maturity: 75 }), RangeError);
     assert.throws(() => calc.seedStart({ frost: "2027-04-15", weeksBefore: 6, transplantWeeks: 2, maturity: 366 }), RangeError);
   },
+  "Wedding florist recipe worked example"() {
+    const result = calc.floristRecipe({
+      stemCost: 93, flowerMarkup: 3.0, hardgoodsCost: 18, hardgoodsMarkup: 2.0, laborRate: 25
+    });
+    assert.deepEqual(result, { flowerRetail: 279, hardgoodsRetail: 36, labor: 69.75, totalRetail: 384.75 });
+  },
+  "Home bakery pricing worked example"() {
+    const result = calc.bakeryPricing({
+      ingredients: 2.55, units: 2, laborMinutes: 20, hourlyWage: 22,
+      overheadRate: 12, packaging: 0.45, targetMargin: 55
+    });
+    close(result.laborCost, 22 / 3);
+    close(result.costPerUnit, 5.9846666667);
+    close(result.suggestedPrice, 13.2992592593);
+    assert.equal(result.roundedPrice, 13.5);
+  },
   "Zero, blank, and out-of-range inputs"() {
     const salt = { area: 0, rate: 15, bagWeight: 50, bagPrice: null };
     assert.deepEqual(calc.salt(salt), { squareFeet: 0, pounds: 0, bags: 0, cost: null });
@@ -98,6 +114,35 @@ const cases = {
     assert.equal(calc.dilution({ ratio: 9, volume: 32, bottleCost: 20, bottleSize: null }).cost, null);
     assert.equal(calc.seller({ ...sellerExample, price: 0 }).margin, null);
     assert.equal(calc.seller({ ...sellerExample, feeRate: 58.6, target: 41.4 }).targetPrice, null);
+    assert.deepEqual(calc.floristRecipe({
+      stemCost: 0, flowerMarkup: 3, hardgoodsCost: 0, hardgoodsMarkup: 2, laborRate: 0
+    }), { flowerRetail: 0, hardgoodsRetail: 0, labor: 0, totalRetail: 0 });
+    assert.throws(() => calc.floristRecipe({
+      stemCost: null, flowerMarkup: 3, hardgoodsCost: 18, hardgoodsMarkup: 2, laborRate: 25
+    }), RangeError);
+    assert.throws(() => calc.floristRecipe({
+      stemCost: -1, flowerMarkup: 3, hardgoodsCost: 18, hardgoodsMarkup: 2, laborRate: 25
+    }), RangeError);
+    assert.deepEqual(calc.bakeryPricing({
+      ingredients: 0, units: 1, laborMinutes: 0, hourlyWage: 22,
+      overheadRate: 12, packaging: 0, targetMargin: 55
+    }), { laborCost: 0, costPerUnit: 0, suggestedPrice: 0, roundedPrice: 0 });
+    assert.throws(() => calc.bakeryPricing({
+      ingredients: 2.55, units: 0, laborMinutes: 20, hourlyWage: 22,
+      overheadRate: 12, packaging: 0.45, targetMargin: 55
+    }), RangeError);
+    assert.throws(() => calc.bakeryPricing({
+      ingredients: null, units: 2, laborMinutes: 20, hourlyWage: 22,
+      overheadRate: 12, packaging: 0.45, targetMargin: 55
+    }), RangeError);
+    assert.throws(() => calc.bakeryPricing({
+      ingredients: 2.55, units: 2, laborMinutes: -5, hourlyWage: 22,
+      overheadRate: 12, packaging: 0.45, targetMargin: 55
+    }), RangeError);
+    assert.throws(() => calc.bakeryPricing({
+      ingredients: 2.55, units: 2, laborMinutes: 20, hourlyWage: 22,
+      overheadRate: 12, packaging: 0.45, targetMargin: 100
+    }), RangeError);
   }
 };
 

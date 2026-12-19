@@ -196,9 +196,36 @@
     return finiteResults({ start, transplant, harvest, indoorWeeks: (transplant - start) / (7 * day) });
   }
 
+  function floristRecipe({ stemCost, flowerMarkup, hardgoodsCost, hardgoodsMarkup, laborRate }) {
+    const flowerRetail = nonnegative(stemCost, "Stem cost total")
+      * nonnegative(flowerMarkup, "Flower markup multiplier");
+    const hardgoodsRetail = nonnegative(hardgoodsCost, "Hardgoods cost")
+      * nonnegative(hardgoodsMarkup, "Hardgoods markup");
+    const labor = flowerRetail * (nonnegative(laborRate, "Labor percentage") / 100);
+    const totalRetail = flowerRetail + hardgoodsRetail + labor;
+    return finiteResults({ flowerRetail, hardgoodsRetail, labor, totalRetail });
+  }
+
+  function bakeryPricing({
+    ingredients, units, laborMinutes, hourlyWage, overheadRate, packaging, targetMargin
+  }) {
+    const ing = nonnegative(ingredients, "Ingredient cost per batch");
+    const batchUnits = positive(units, "Units per batch");
+    const laborCost = (nonnegative(laborMinutes, "Labor minutes per batch") / 60)
+      * nonnegative(hourlyWage, "Hourly wage");
+    const overheadPct = nonnegative(overheadRate, "Overhead percentage") / 100;
+    const pack = nonnegative(packaging, "Packaging per unit");
+    const margin = percent(targetMargin, "Target profit margin");
+    const costPerUnit = ((ing + laborCost) * (1 + overheadPct)) / batchUnits + pack;
+    const suggestedPrice = costPerUnit / (1 - margin);
+    const roundedPrice = ceilQuantity(suggestedPrice * 4) / 4;
+    return finiteResults({ laborCost, costPerUnit, suggestedPrice, roundedPrice });
+  }
+
   const calculators = {
     markupComparison, convertPricingRate, salt, cleaning, cohost,
-    trucking, evaluateLoad, dilution, seller, seedStart
+    trucking, evaluateLoad, dilution, seller, seedStart,
+    floristRecipe, bakeryPricing
   };
 
   if (typeof module === "object" && module.exports) module.exports = calculators;
