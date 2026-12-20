@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free 2027 Mileage Log Template for Excel and Google Sheets | Tradesheet Studio</title>
+  <meta name="description" content="Track business trips in Excel or Google Sheets with a free 2027 mileage log. Total odometer miles and enter an optional rate per mile.">
+  <link rel="canonical" href="https://reshuffle200-hub.github.io/tradesheet-tools/free-mileage-log-template-2027.html">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .download { display:inline-block; color:var(--paper); background:var(--accent); padding:.8rem 1rem; text-decoration:none; font:bold .94rem/1.4 var(--mono) }
+    .download:hover { text-decoration:underline }
+    .action { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1.2rem; margin-bottom:2rem }
+    .action span { font-size:.95rem; color:var(--muted) }
+    .preview { overflow:auto }
+    table { border-collapse:collapse; width:100%; text-align:left; font-variant-numeric:tabular-nums }
+    caption { text-align:left; font-weight:bold; margin-bottom:.6rem }
+    th, td { padding:.55rem .7rem; border-bottom:var(--rule) }
+    th { background:var(--ink); color:var(--paper); font:bold .86rem/1.4 var(--mono) }
+    tr > :last-child { text-align:right; font-weight:bold }
+    ol { padding-left:1.3rem }
+    ol li { margin-bottom:.6rem }
+    @media print { .download,th { color:black; background:white } .download { text-decoration:underline } }
+    @media(max-width:43rem) { th,td { padding:.42rem .24rem; font-size:.78rem } }
+  </style>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html#templates">← Free templates</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Business driving</p>
+      <h1>Free 2027 Mileage Log Template</h1>
+      <p>Log the route and purpose of each business trip. The sheet subtracts the starting odometer reading from the ending reading and keeps a running total.</p>
+    </div>
+    <div class="action">
+      <a class="download" download href="downloads/mileage-log-2027-free.xlsx">Download free template (.xlsx)</a>
+      <span>Open in Excel or import into Google Sheets. No email required.</span>
+    </div>
+    <div class="preview" role="region" aria-label="Template preview" tabindex="0">
+      <table>
+        <caption>Example business trips totaling 30 miles</caption>
+        <thead><tr><th scope="col">Route</th><th scope="col">Purpose</th><th scope="col">Start odo</th><th scope="col">End odo</th><th scope="col">Miles</th></tr></thead>
+        <tbody>
+        <tr><td>Office to Pine Court</td><td>Site visit</td><td>12,450</td><td>12,468.5</td><td>18.5</td></tr>
+        <tr><td>Pine Court to depot</td><td>Parts pickup</td><td>12,468.5</td><td>12,480</td><td>11.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="guide">
+      <section>
+        <h2>How to use the template</h2>
+        <ol><li>Start in row 7. Enter the date, origin, destination and business purpose. Use a separate row for each business trip.</li><li>Enter both odometer readings in miles. Check the trip distance in column G and total business miles in D3.</li><li>To estimate an amount, enter dollars per mile in B3. We found no 2027 business rate on the <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS mileage rates page</a> on December 20, 2026, so B3 starts blank.</li></ol>
+        <p>Use your total with the <a href="mileage-deduction-calculator.html">Mileage Deduction Calculator</a>. Check the rate for your dates before calculating.</p>
+      </section>
+      <section>
+        <h2>Frequently asked questions</h2>
+        <dl class="faq">
+          <dt>Can I start without a rate?</dt><dd>Yes. Your miles add up immediately. The dollar estimate stays blank until you enter a rate and a complete trip.</dd>
+          <dt>Why does a row say “Check”?</dt><dd>Make sure both readings are numbers and the end reading is at least as high as the start. Flagged rows don’t count toward the total.</dd>
+          <dt>What if my rate changes?</dt><dd>B3 applies to every trip in the sheet. Keep a separate copy for each rate period.</dd>
+        </dl>
+      </section>
+    </div>
+    <aside class="template" aria-labelledby="compare">
+      <h2 id="compare">Free template or full workbook?</h2>
+      <p>The free log totals business trips at one optional rate. The full workbook separates business, personal and commute miles, tracks expenses, and includes monthly and year-end summaries plus an actual versus standard comparison.</p>
+      <a href="https://payhip.com/b/NYgko">View the full Mileage Log and Business Expense Tracker →</a>
+    </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>
