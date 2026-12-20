@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Bakery Recipe Cost Template for Excel and Google Sheets | Tradesheet Studio</title>
+  <meta name="description" content="Calculate ingredient cost per batch, cost per item and a selling price at your chosen margin with this free bakery spreadsheet for Excel or Google Sheets.">
+  <link rel="canonical" href="https://reshuffle200-hub.github.io/tradesheet-tools/free-bakery-recipe-cost-template.html">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .download { display:inline-block; color:var(--paper); background:var(--accent); padding:.8rem 1rem; text-decoration:none; font:bold .94rem/1.4 var(--mono) }
+    .download:hover { text-decoration:underline }
+    .action { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1.2rem; margin-bottom:2rem }
+    .action span { font-size:.95rem; color:var(--muted) }
+    .preview { overflow:auto }
+    table { border-collapse:collapse; width:100%; text-align:left; font-variant-numeric:tabular-nums }
+    caption { text-align:left; font-weight:bold; margin-bottom:.6rem }
+    th, td { padding:.55rem .7rem; border-bottom:var(--rule) }
+    th { background:var(--ink); color:var(--paper); font:bold .86rem/1.4 var(--mono) }
+    tr > :last-child { text-align:right; font-weight:bold }
+    ol { padding-left:1.3rem }
+    ol li { margin-bottom:.6rem }
+    @media print { .download,th { color:black; background:white } .download { text-decoration:underline } }
+    @media(max-width:43rem) { th,td { padding:.42rem .24rem; font-size:.78rem } }
+  </style>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html#templates">← Free templates</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Home bakery</p>
+      <h1>Free Bakery Recipe Cost Template</h1>
+      <p>Enter what you paid for each package and how much went into the recipe. See the ingredient cost of one batch and the price per item at your chosen margin.</p>
+    </div>
+    <div class="action">
+      <a class="download" download href="downloads/bakery-recipe-cost-free.xlsx">Download free template (.xlsx)</a>
+      <span>Open in Excel or import into Google Sheets. No email required.</span>
+    </div>
+    <div class="preview" role="region" aria-label="Template preview" tabindex="0">
+      <table>
+        <caption>Example batch of 15 chocolate truffles</caption>
+        <thead><tr><th scope="col">Ingredient</th><th scope="col">Pack size</th><th scope="col">Pack cost</th><th scope="col">Used</th><th scope="col">Used cost</th></tr></thead>
+        <tbody>
+        <tr><td>Chocolate</td><td>500 g</td><td>$10.00</td><td>150 g</td><td>$3.00</td></tr>
+        <tr><td>Cream</td><td>500 mL</td><td>$5.00</td><td>150 mL</td><td>$1.50</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="guide">
+      <section>
+        <h2>How to use the template</h2>
+        <ol><li>Enter the number of finished items in B3 and a margin such as 40% in D3.</li><li>Start in row 7. Use the same unit for package size and quantity used on each line. For chocolate, 150 g out of 500 g costs 30% of $10, or $3.</li><li>Read the batch cost in F3 and cost per item in H3. Here, $4.50 divided by 15 is $0.30. At a 40% margin, H5 shows $0.30 ÷ 0.60 = $0.50 per truffle.</li></ol>
+        <p>For a more detailed price estimate, try the <a href="bakery-pricing-calculator.html">Bakery Pricing Calculator</a>.</p>
+      </section>
+      <section>
+        <h2>Frequently asked questions</h2>
+        <dl class="faq">
+          <dt>What does the margin cover?</dt><dd>It measures the share of the selling price left after ingredients. Labor, packaging and overhead still come out of that amount.</dd>
+          <dt>Can I use ounces instead of grams?</dt><dd>Yes. Enter both quantities in ounces for that ingredient. You can use a different unit on the next line.</dd>
+          <dt>How does the sheet round the price?</dt><dd>It keeps the unrounded ingredient costs, divides the cost per item by one minus the margin, then rounds the price up to the next cent if needed. Enter a margin from 0% to under 100%.</dd>
+        </dl>
+      </section>
+    </div>
+    <aside class="template" aria-labelledby="compare">
+      <h2 id="compare">Free template or full workbook?</h2>
+      <p>The free sheet costs one recipe and calculates a price per item. The full workbook adds an ingredient pantry, space for up to 15 recipes, a batch scaler, an order and market log and monthly summaries.</p>
+      <a href="https://payhip.com/b/W4ZM7">View the full Home Bakery &amp; Cottage Food Costing Workbook →</a>
+    </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free IFTA Mileage Log Template for Excel and Google Sheets | Tradesheet Studio</title>
+  <meta name="description" content="Track trip miles and fuel purchases by state in a free IFTA mileage log for Excel or Google Sheets. See miles and gallons for each state and the whole log.">
+  <link rel="canonical" href="https://reshuffle200-hub.github.io/tradesheet-tools/free-ifta-mileage-log-template.html">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .download { display:inline-block; color:var(--paper); background:var(--accent); padding:.8rem 1rem; text-decoration:none; font:bold .94rem/1.4 var(--mono) }
+    .download:hover { text-decoration:underline }
+    .action { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1.2rem; margin-bottom:2rem }
+    .action span { font-size:.95rem; color:var(--muted) }
+    .preview { overflow:auto }
+    table { border-collapse:collapse; width:100%; text-align:left; font-variant-numeric:tabular-nums }
+    caption { text-align:left; font-weight:bold; margin-bottom:.6rem }
+    th, td { padding:.55rem .7rem; border-bottom:var(--rule) }
+    th { background:var(--ink); color:var(--paper); font:bold .86rem/1.4 var(--mono) }
+    tr > :last-child { text-align:right; font-weight:bold }
+    ol { padding-left:1.3rem }
+    ol li { margin-bottom:.6rem }
+    @media print { .download,th { color:black; background:white } .download { text-decoration:underline } }
+    @media(max-width:43rem) { th,td { padding:.42rem .24rem; font-size:.78rem } }
+  </style>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html#templates">← Free templates</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">Trucking</p>
+      <h1>Free IFTA Mileage Log Template</h1>
+      <p>Use one row for each state on a trip. The log adds up miles driven and gallons purchased so you can review each state across multiple trips.</p>
+    </div>
+    <div class="action">
+      <a class="download" download href="downloads/ifta-mileage-log-free.xlsx">Download free template (.xlsx)</a>
+      <span>Open in Excel or import into Google Sheets. No email required.</span>
+    </div>
+    <div class="preview" role="region" aria-label="Template preview" tabindex="0">
+      <table>
+        <caption>Example trips totaling 260 miles and 40 gallons</caption>
+        <thead><tr><th scope="col">Trip</th><th scope="col">State</th><th scope="col">Miles</th><th scope="col">Gallons</th></tr></thead>
+        <tbody>
+        <tr><td>12</td><td>IL</td><td>120</td><td>30</td></tr>
+        <tr><td>12</td><td>IN</td><td>80</td><td>0</td></tr>
+        <tr><td>13</td><td>IL</td><td>60</td><td>10</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="guide">
+      <section>
+        <h2>How to use the template</h2>
+        <ol><li>Start in row 7 with the date and trip ID. Repeat the ID on a new row each time you cross a state line.</li><li>Choose a state code in column C. Enter only the miles driven in that state and the gallons purchased there.</li><li>Find the state in column G. The two Illinois entries add up to 180 miles and 40 gallons in columns H and I. Indiana shows 80 miles and 0 gallons.</li></ol>
+        <p>Use the total miles in B3 with the <a href="trucking-cost-per-mile.html">Trucking Cost Per Mile Calculator</a>.</p>
+      </section>
+      <section>
+        <h2>Frequently asked questions</h2>
+        <dl class="faq">
+          <dt>Where do I record a fuel stop?</dt><dd>Use the state where you bought the fuel. You can enter a separate row with the date, trip ID, state and gallons. Leave miles blank to avoid counting them twice.</dd>
+          <dt>Which locations are included?</dt><dd>The dropdown lists the 50 U.S. states and Washington, D.C. The summary uses the same two-letter codes.</dd>
+          <dt>Why might the overall total differ from the state totals?</dt><dd>The overall total includes every numeric entry. A missing or unrecognized state code leaves the row out of the state totals. Check column C and review any warning in row 3.</dd>
+        </dl>
+      </section>
+    </div>
+    <aside class="template" aria-labelledby="compare">
+      <h2 id="compare">Free template or full workbook?</h2>
+      <p>The free log totals trip miles and fuel gallons by state. The full workbook adds load and expense logs, a cost-per-mile breakdown, a load evaluator and monthly profit and loss summaries.</p>
+      <a href="https://payhip.com/b/0weab">View the full Owner-Operator IFTA &amp; CPM Workbook →</a>
+    </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>

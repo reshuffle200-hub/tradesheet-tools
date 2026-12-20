@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free House Cleaning Quote Template for Excel and Google Sheets | Tradesheet Studio</title>
+  <meta name="description" content="Estimate a house cleaning job room by room. Download a free Excel or Google Sheets template that adds labor and supplies to calculate your quote.">
+  <link rel="canonical" href="https://reshuffle200-hub.github.io/tradesheet-tools/free-house-cleaning-quote-template.html">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .download { display:inline-block; color:var(--paper); background:var(--accent); padding:.8rem 1rem; text-decoration:none; font:bold .94rem/1.4 var(--mono) }
+    .download:hover { text-decoration:underline }
+    .action { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1.2rem; margin-bottom:2rem }
+    .action span { font-size:.95rem; color:var(--muted) }
+    .preview { overflow:auto }
+    table { border-collapse:collapse; width:100%; text-align:left; font-variant-numeric:tabular-nums }
+    caption { text-align:left; font-weight:bold; margin-bottom:.6rem }
+    th, td { padding:.55rem .7rem; border-bottom:var(--rule) }
+    th { background:var(--ink); color:var(--paper); font:bold .86rem/1.4 var(--mono) }
+    tr > :last-child { text-align:right; font-weight:bold }
+    ol { padding-left:1.3rem }
+    ol li { margin-bottom:.6rem }
+    @media print { .download,th { color:black; background:white } .download { text-decoration:underline } }
+    @media(max-width:43rem) { th,td { padding:.42rem .24rem; font-size:.78rem } }
+  </style>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html#templates">← Free templates</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">House cleaning</p>
+      <h1>Free House Cleaning Quote Template</h1>
+      <p>Break a cleaning job into rooms or tasks. Enter one hourly rate, then add the time and supplies for each task to see the total quote.</p>
+    </div>
+    <div class="action">
+      <a class="download" download href="downloads/house-cleaning-quote-free.xlsx">Download free template (.xlsx)</a>
+      <span>Open in Excel or import into Google Sheets. No email required.</span>
+    </div>
+    <div class="preview" role="region" aria-label="Template preview" tabindex="0">
+      <table>
+        <caption>Example quote at $40 per hour</caption>
+        <thead><tr><th scope="col">Room</th><th scope="col">Task</th><th scope="col">Hours</th><th scope="col">Supplies</th><th scope="col">Line quote</th></tr></thead>
+        <tbody>
+        <tr><td>Kitchen</td><td>Degrease stove and counters</td><td>1.5</td><td>$5.00</td><td>$65.00</td></tr>
+        <tr><td>Bathroom</td><td>Clean sink and tub</td><td>0.5</td><td>$3.00</td><td>$23.00</td></tr>
+        <tr><td>Total</td><td>Both rooms</td><td>2</td><td>$8.00</td><td>$88.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="guide">
+      <section>
+        <h2>How to use the template</h2>
+        <ol><li>Enter your hourly rate per cleaner in B3. Start the room and task list in row 7.</li><li>Enter labor hours as decimals. For 30 minutes, enter 0.5. Put each supply charge in column D once.</li><li>Read the job quote in G3. In this example, two hours at $40 cost $80. Add $8 for supplies to quote $88.</li></ol>
+        <p>For another way to estimate a job, try the <a href="cleaning-quote.html">Cleaning Quote Calculator</a>.</p>
+      </section>
+      <section>
+        <h2>Frequently asked questions</h2>
+        <dl class="faq">
+          <dt>How do I count time for two cleaners?</dt><dd>Add their hours together. If both work for 45 minutes, enter 1.5 hours at the rate for one cleaner.</dd>
+          <dt>What if I charge for supplies once per job?</dt><dd>Put the full amount on one task and leave the other supply cells blank. For a separate supplies row, enter 0 hours.</dd>
+          <dt>Why does the quote say “Check”?</dt><dd>Check the hourly rate and the hours on every row you started. Enter nonnegative numbers for any supply charges.</dd>
+        </dl>
+      </section>
+    </div>
+    <aside class="template" aria-labelledby="compare">
+      <h2 id="compare">Free template or full workbook?</h2>
+      <p>The free sheet adds labor and supplies for one cleaning quote. The full kit adds a client list, a job log, cleaner pay tracking and monthly revenue, cost and profit summaries.</p>
+      <a href="https://payhip.com/b/nElxQ">View the full Cleaning Business Pricing, Payroll &amp; Operations Kit →</a>
+    </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>
