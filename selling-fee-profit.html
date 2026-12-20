@@ -49,6 +49,15 @@
           <h2 id="method-title">How it works</h2>
           <p>Profit = sale price × (1 − fee rate) − item cost − shipping − fixed fee. Margin = profit ÷ sale price. Target price = (item cost + shipping + fixed fee) ÷ (1 − fee rate − target margin), rounded up to the next cent where needed. Use decimals for percentages.</p>
           <p><strong>Worked example.</strong> A $50 sale with a $20 item cost, $5 shipping, a 10% fee, and a $0.30 fixed fee earns $19.70 at a 39.4% margin. For a 30% margin, divide $25.30 by 0.60 and round up to $42.17.</p>
+          <h2>Another example: $80 item with a 13% fee</h2>
+          <p>Suppose you sell an item for $80 with a $32 item cost, $8 seller-paid shipping, a 13% percentage fee, and a $0.40 fixed fee, and you want a 25% target margin.</p>
+          <ol>
+            <li><strong>Find revenue after the percentage fee:</strong> $80 &times; (1 &minus; 0.13) = $80 &times; 0.87 = $69.60.</li>
+            <li><strong>Add your non-percentage costs:</strong> $32 + $8 + $0.40 = $40.40.</li>
+            <li><strong>Subtract costs from net revenue:</strong> $69.60 &minus; $40.40 = $29.20 profit after fees.</li>
+            <li><strong>Calculate profit margin:</strong> $29.20 &divide; $80 = 36.5%.</li>
+            <li><strong>Find the minimum price for a 25% margin:</strong> $40.40 &divide; (1 &minus; 0.13 &minus; 0.25) = $40.40 &divide; 0.62 = $65.1613, which rounds up to $65.17.</li>
+          </ol>
         </section>
         <section aria-labelledby="faq-title">
           <h2 id="faq-title">Frequently asked questions</h2>
@@ -56,6 +65,9 @@
             <dt>What goes in the shipping field?</dt><dd>Enter the amount you pay to ship the sale. If the buyer pays for shipping and the platform charges fees on that amount, include that revenue in the sale price.</dd>
             <dt>Why is the margin blank when the sale price is zero?</dt><dd>Margin divides profit by sale revenue. A zero sale price leaves the margin undefined.</dd>
             <dt>Why won’t my target margin calculate?</dt><dd>With positive costs, the percentage fee and target margin must add to less than 100% so some revenue remains to cover costs. With zero costs, target margin can be up to 100% minus the percentage fee.</dd>
+            <dt>How is profit margin different from dollar profit?</dt><dd>Dollar profit shows how much cash one sale leaves after costs and fees. Margin divides that profit by the sale price so you can compare low-priced and high-priced items on the same scale.</dd>
+            <dt>How can I compare free shipping against buyer-paid shipping?</dt><dd>For free shipping, enter your postage cost in the shipping field and leave it out of the sale price. If the buyer pays shipping, add that amount to the sale price so the percentage fee applies to it too, then compare both in the calculator.</dd>
+            <dt>How do I track margins across multiple SKUs?</dt><dd>The calculator is built for checking one product at a time. When you want to compare costs, fees, and margins across several items together, use the <a href="https://payhip.com/b/096Ng">Online Seller SKU Margin Calculator</a>.</dd>
           </dl>
         </section>
       </div>
