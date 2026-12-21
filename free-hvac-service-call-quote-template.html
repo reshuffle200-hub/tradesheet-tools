@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free HVAC Service Call Quote Template for Excel and Google Sheets | Tradesheet Studio</title>
+  <meta name="description" content="Quote an HVAC service call in Excel or Google Sheets. Add a trip or diagnostic fee, hourly labor and parts with markup in this free downloadable template.">
+  <link rel="canonical" href="https://reshuffle200-hub.github.io/tradesheet-tools/free-hvac-service-call-quote-template.html">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .download { display:inline-block; color:var(--paper); background:var(--accent); padding:.8rem 1rem; text-decoration:none; font:bold .94rem/1.4 var(--mono) }
+    .download:hover { text-decoration:underline }
+    .action { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1.2rem; margin-bottom:2rem }
+    .action span { font-size:.95rem; color:var(--muted) }
+    .preview { overflow:auto }
+    table { border-collapse:collapse; width:100%; text-align:left; font-variant-numeric:tabular-nums }
+    caption { text-align:left; font-weight:bold; margin-bottom:.6rem }
+    th, td { padding:.55rem .7rem; border-bottom:var(--rule) }
+    th { background:var(--ink); color:var(--paper); font:bold .86rem/1.4 var(--mono) }
+    tr > :last-child { text-align:right; font-weight:bold }
+    ol { padding-left:1.3rem }
+    ol li { margin-bottom:.6rem }
+    @media print { .download,th { color:black; background:white } .download { text-decoration:underline } }
+    @media(max-width:43rem) { th,td { padding:.42rem .24rem; font-size:.78rem } }
+  </style>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html">Tradesheet Studio</a>
+    <a class="header-link" href="index.html#templates">← Free templates</a>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="kicker">HVAC</p>
+      <h1>Free HVAC Service Call Quote Template</h1>
+      <p>Price one HVAC service call from the diagnostic fee, time on site and parts. Enter a markup for each part to see the parts charge and the total quote.</p>
+    </div>
+    <div class="action">
+      <a class="download" download href="downloads/hvac-service-call-quote-free.xlsx">Download free template (.xlsx)</a>
+      <span>Open in Excel or import into Google Sheets. No email required.</span>
+    </div>
+    <div class="preview" role="region" aria-label="Template preview" tabindex="0">
+      <table>
+        <caption>Example service call for a capacitor replacement</caption>
+        <thead><tr><th scope="col">Charge</th><th scope="col">Calculation</th><th scope="col">Amount</th></tr></thead>
+        <tbody>
+        <tr><td>Diagnostic fee</td><td>One call</td><td>$75.00</td></tr>
+        <tr><td>Labor</td><td>1.5 hours × $100.00</td><td>$150.00</td></tr>
+        <tr><td>Capacitor</td><td>$40.00 + 25% markup</td><td>$50.00</td></tr>
+        <tr><td>Quote total</td><td>$75.00 + $150.00 + $50.00</td><td>$275.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="guide">
+      <section>
+        <h2>How to use the template</h2>
+        <ol><li>Enter the call fee in B3, decimal hours in D3 and the hourly rate in F3. For 90 minutes, enter 1.5 hours.</li><li>Start parts in row 7. Enter a quantity of 1, a unit cost of $40 and a markup of 25% for the capacitor. The sheet adds $10 to the cost.</li><li>Check labor in D5 and marked-up parts in H5. The $75 fee, $150 labor and $50 part bring the quote in H3 to $275.</li></ol>
+        <p>Compare the two percentages with the <a href="markup-vs-margin.html">Markup vs. Margin Calculator</a>.</p>
+      </section>
+      <section>
+        <h2>Frequently asked questions</h2>
+        <dl class="faq">
+          <dt>What if I waive the diagnostic fee?</dt><dd>Enter 0 in B3. If the fee covers some labor, enter only the additional billable hours in D3.</dd>
+          <dt>How do I quote a labor-only call?</dt><dd>Fill in all three inputs in row 3 and leave the parts table empty. For a part sold at cost, enter 0% markup.</dd>
+          <dt>Why does the quote say “Check”?</dt><dd>Complete the fee, hours and rate. Each parts row you start needs a quantity above zero, a unit cost and a markup percentage.</dd>
+        </dl>
+      </section>
+    </div>
+    <aside class="template" aria-labelledby="compare">
+      <h2 id="compare">Free template or full workbook?</h2>
+      <p>The free quote combines a call fee, labor and marked-up parts for one visit. The full workbook adds a flat-rate price book, parts markup tiers, a job costing log, a refrigerant log and monthly profit summaries.</p>
+      <a href="https://payhip.com/b/jYS4g">View the full HVAC Flat-Rate Pricing Workbook →</a>
+    </aside>
+  </main>
+  <footer class="site-footer shell">Tradesheet Studio — free tools. Estimates only, not financial, tax or legal advice.</footer>
+</body>
+</html>
